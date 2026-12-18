@@ -1,0 +1,225 @@
+{
+  "schema": "c26-eye-in-hand-result-v1",
+  "session_id": "eih_20261208T085843Z",
+  "solved_at_utc": "2026-12-08T09:16:55.600265+00:00",
+  "board_type": "circles_7x7",
+  "pitch_mm": 7.5,
+  "samples": 9,
+  "T_cam2gripper_mm": [
+    [
+      -0.05551151482807178,
+      0.9941739000112539,
+      0.09239441681132995,
+      -19.369001994061634
+    ],
+    [
+      -0.9982631272897767,
+      -0.05709094396161769,
+      0.014537978236548092,
+      4.817787251591092
+    ],
+    [
+      0.019728162994249735,
+      -0.09142691427574504,
+      0.9956163512773822,
+      -70.93447940732666
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "translation_mm": [
+    -19.369,
+    4.818,
+    -70.934
+  ],
+  "euler_xyz_deg": [
+    -5.247,
+    -1.13,
+    -93.183
+  ],
+  "ax_xb_consistency": {
+    "pairs": 8,
+    "median_trans_err_mm": 4.978,
+    "max_trans_err_mm": 20.725,
+    "median_rot_err_deg": 2.64,
+    "max_rot_err_deg": 4.625
+  },
+  "stationary_board_gate": {
+    "mean_board_base_mm": [
+      207.69,
+      8.3,
+      -79.4
+    ],
+    "median_err_mm": 1.302,
+    "p95_err_mm": 2.532,
+    "max_err_mm": 2.999,
+    "gate_median_mm": 2.0,
+    "gate_max_mm": 3.0,
+    "passed": true,
+    "per_sample": [
+      {
+        "id": 1,
+        "err_mm": 2.999,
+        "pred_board_base_mm": [
+          205.99,
+          9.24,
+          -81.69
+        ]
+      },
+      {
+        "id": 2,
+        "err_mm": 1.009,
+        "pred_board_base_mm": [
+          208.5,
+          7.69,
+          -79.43
+        ]
+      },
+      {
+        "id": 3,
+        "err_mm": 1.7,
+        "pred_board_base_mm": [
+          207.56,
+          9.44,
+          -80.65
+        ]
+      },
+      {
+        "id": 4,
+        "err_mm": 1.24,
+        "pred_board_base_mm": [
+          207.65,
+          8.68,
+          -78.23
+        ]
+      },
+      {
+        "id": 5,
+        "err_mm": 0.673,
+        "pred_board_base_mm": [
+          208.09,
+          8.02,
+          -78.94
+        ]
+      },
+      {
+        "id": 6,
+        "err_mm": 1.615,
+        "pred_board_base_mm": [
+          208.57,
+          7.47,
+          -78.33
+        ]
+      },
+      {
+        "id": 7,
+        "err_mm": 1.302,
+        "pred_board_base_mm": [
+          206.63,
+          7.59,
+          -79.66
+        ]
+      },
+      {
+        "id": 12,
+        "err_mm": 1.833,
+        "pred_board_base_mm": [
+          208.34,
+          9.14,
+          -77.91
+        ]
+      },
+      {
+        "id": 19,
+        "err_mm": 0.989,
+        "pred_board_base_mm": [
+          207.88,
+          7.41,
+          -79.79
+        ]
+      }
+    ]
+  },
+  "servo_calibration": {
+    "schema": "c26-arm-servo-calib-v1",
+    "verified_by_operator": true,
+    "channels": {
+      "0": {
+        "channel": 0,
+        "joint": "base_yaw",
+        "enabled": true,
+        "zero_pwm": 1500,
+        "current_pwm": 1500,
+        "sign": 1,
+        "us_per_deg": 7.407,
+        "min_pwm": 900,
+        "max_pwm": 2100
+      },
+      "1": {
+        "channel": 1,
+        "joint": "shoulder_pitch",
+        "enabled": true,
+        "zero_pwm": 1500,
+        "current_pwm": 1500,
+        "sign": -1,
+        "us_per_deg": 7.407,
+        "min_pwm": 900,
+        "max_pwm": 2100
+      },
+      "2": {
+        "channel": 2,
+        "joint": "elbow_pitch",
+        "enabled": true,
+        "zero_pwm": 1500,
+        "current_pwm": 1500,
+        "sign": 1,
+        "us_per_deg": 7.407,
+        "min_pwm": 900,
+        "max_pwm": 2100
+      },
+      "3": {
+        "channel": 3,
+        "joint": "wrist_pitch",
+        "enabled": true,
+        "zero_pwm": 1500,
+        "current_pwm": 1500,
+        "sign": -1,
+        "us_per_deg": 7.407,
+        "min_pwm": 900,
+        "max_pwm": 2100
+      },
+      "4": {
+        "channel": 4,
+        "joint": "wrist_roll",
+        "enabled": false,
+        "zero_pwm": 1500,
+        "current_pwm": 1500,
+        "sign": 1,
+        "us_per_deg": 7.407,
+        "min_pwm": 900,
+        "max_pwm": 2100
+      },
+      "5": {
+        "channel": 5,
+        "joint": "gripper",
+        "enabled": true,
+        "zero_pwm": 1500,
+        "current_pwm": 1500,
+        "sign": 1,
+        "us_per_deg": 7.407,
+        "min_pwm": 900,
+        "max_pwm": 2100
+      }
+    }
+  },
+  "link_lengths_mm": [
+    100.0,
+    105.0,
+    88.0,
+    155.0
+  ]
+}

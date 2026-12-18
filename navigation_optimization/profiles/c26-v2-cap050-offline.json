@@ -1,0 +1,30 @@
+{
+  "name": "c26-v2-cap050-offline",
+  "scope": "Isaac simulation candidate; not a ROS deployment config",
+  "motion_enabled": false,
+  "source_project": "D:/c26_isaac/c26_isaac",
+  "worker_onnx": "checkpoints_isaac/c26_ppo_final.onnx",
+  "worker_sha256": "2b9d74f0dc55ffe2d9311e6caf0620b8e2a06f80a08df460e922ab3c8a9cacd2",
+  "manager_onnx": "checkpoints_isaac/manager_ppo_actor.onnx",
+  "manager_sha256": "b50949ddf148f6035edaf4e09a17c1370addb51eb7b6c2b67bfc78baeb91e2ec",
+  "simulation_parameters": {
+    "max_reliable_subgoal_distance": 0.5,
+    "subgoal_interval": 45,
+    "subgoal_scale": 0.4,
+    "mid_subgoal_k_max": 40,
+    "manager_action_direction_mix": 0.15,
+    "worker_recenter_observation": true,
+    "collision_done_dist": 0.08,
+    "collision_penalty_dist": 0.25,
+    "linear_scale": 0.8,
+    "angular_scale": 2.0,
+    "cmd_delay_max_steps": 2,
+    "vel_noise_scale": 0.05,
+    "max_steps": 750,
+    "dt": 0.05
+  },
+  "stable_mass": true,
+  "lidar_self_filter": true,
+  "reproduce": "python -B -u -m navigation_optimization.paired_evaluation --project-root D:/c26_isaac/c26_isaac --output D:/c26_isaac/arm_runs/visual_alignment/navigation-recheck/optimized.json --seed 20261014 --episodes 16 --subgoal-cap 0.5 --filter-self",
+  "evidence_directory": "D:/c26_isaac/arm_runs/visual_alignment/20261013_navigation_optimization"
+}

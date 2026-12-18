@@ -1,0 +1,489 @@
+{
+  "schema": "c26-s2-ff-target-4dof-v3",
+  "task_id": "C26-OPT2-POLICY-V3-CALIB-20261218",
+  "name": "s2_ff_target_4dof_v3",
+  "created_at_utc": "2026-12-17T17:29:30Z",
+  "purpose": "Absolute 4-DOF joint-target policy for the C26 Eye-in-Hand grasp bridge: vertical-first 180 deg preferred tool pitch with open-jaw axial tip offset awareness and physical gripper forward-curl / base-X bias (zero manual UI ΔX compensation).  wrist_roll / servo ID 4 is hardware-disabled and structurally frozen to exactly 0.0.",
+  "io_contract": {
+    "schema": "c26-s2-ff-target-4dof-v3",
+    "inputs": {
+      "proprio": {
+        "shape": [
+          1,
+          10
+        ],
+        "dtype": "float32",
+        "meaning": "measured joint angles (rad, index 4 = 0) then joint velocities (rad/s)"
+      },
+      "target": {
+        "shape": [
+          1,
+          7
+        ],
+        "dtype": "float32",
+        "meaning": "[x_m, y_m, z_m, is_pregrasp, is_grasp, tip_axial_offset_m, tip_x_bias_m] (base frame, metres)"
+      }
+    },
+    "outputs": {
+      "target_joints": {
+        "shape": [
+          1,
+          5
+        ],
+        "dtype": "float32",
+        "meaning": "absolute joint targets (rad); index 4 = wrist_roll = exactly 0.0"
+      }
+    },
+    "joint_names": [
+      "base_yaw",
+      "shoulder_pitch",
+      "elbow_pitch",
+      "wrist_pitch",
+      "wrist_roll"
+    ],
+    "joint_limit_deg": 81.00445524503847,
+    "id4_pinned_zero": true,
+    "target_units": {
+      "xyz": "metre",
+      "stage_flags": "unitless 0/1",
+      "tip_axial_offset": "metre",
+      "tip_x_bias": "metre"
+    },
+    "target_columns": [
+      "x_m",
+      "y_m",
+      "z_m",
+      "is_pregrasp",
+      "is_grasp",
+      "tip_axial_offset_m",
+      "tip_x_bias_m"
+    ],
+    "stage_flags": {
+      "encoding": "[is_pregrasp, is_grasp]",
+      "grasp": [
+        0,
+        1
+      ],
+      "pregrasp": [
+        1,
+        0
+      ],
+      "approach": [
+        0,
+        0
+      ],
+      "thresholds_mm": [
+        -55.0,
+        -15.0
+      ]
+    },
+    "preferred_pitch_deg": 180.0,
+    "tip_axial_offset_mm_range": [
+      -25.0,
+      10.0
+    ],
+    "tip_x_bias_mm_range": [
+      -10.0,
+      40.0
+    ],
+    "tip_x_bias_convention": "physical_tip = FK_nominal(q) + tip_axial_offset*z_axis(q) - tip_x_bias*[1,0,0] (base frame, mm); positive bias advances the nominal FK target by +tip_x_bias along base +X (replaces legacy manual UI delta X = +bias)",
+    "l3_eff_mm": [
+      130.0,
+      165.0
+    ],
+    "input_normalisation": {
+      "proprio_angles_rad_div": 1.4,
+      "proprio_velocities_rad_s_div": 2.0,
+      "xyz_centre_m": [
+        0.195,
+        0.0,
+        -0.0175
+      ],
+      "xyz_scale_m": [
+        0.045,
+        0.08,
+        0.0575
+      ],
+      "tip_offset_centre_m": -0.0075,
+      "tip_offset_scale_m": 0.0175,
+      "tip_x_bias_centre_m": 0.015,
+      "tip_x_bias_scale_m": 0.025
+    },
+    "engineered_features": {
+      "names": [
+        "r_norm",
+        "yaw_norm",
+        "d180_norm"
+      ],
+      "note": "computed inside the exported graph from the target tensor only, using the effective target x_eff = x_m + tip_x_bias_m",
+      "r_centre_mm": 195.0,
+      "r_scale_mm": 60.0,
+      "yaw_scale_rad": 0.5,
+      "d180_centre_mm": 193.0,
+      "d180_scale_mm": 20.0,
+      "d180_definition": "sqrt(r_eff^2 + (z + 55 + tip_axial_offset)^2) mm"
+    },
+    "network_input_width": 20
+  },
+  "joint_limit_deg": 81.00445524503847,
+  "servo_mapping": {
+    "zero_pwm": 1500,
+    "us_per_deg": 7.407,
+    "signs": [
+      1,
+      -1,
+      1,
+      -1,
+      1
+    ],
+    "pwm_min": 900,
+    "pwm_max": 2100,
+    "disabled_channel": 4,
+    "pwm_formula": "pwm = round(1500 + sign * q_deg * 7.407)"
+  },
+  "target_workspace_mm": {
+    "x": [
+      150.0,
+      240.0
+    ],
+    "y": [
+      -80.0,
+      80.0
+    ],
+    "z": [
+      -75.0,
+      40.0
+    ]
+  },
+  "desk_z_mm": -79.4,
+  "cube_grasp_z_mm": -64.4,
+  "preferred_pitch_deg": 180.0,
+  "tip_axial_offset_mm_range": [
+    -25.0,
+    10.0
+  ],
+  "tip_x_bias_mm_range": [
+    -10.0,
+    40.0
+  ],
+  "tip_x_bias_eval_mm": [
+    0.0,
+    25.0,
+    35.0
+  ],
+  "tip_x_bias_m": [
+    -0.01,
+    0.04
+  ],
+  "tip_x_bias_convention": "physical_tip = FK_nominal(q) + tip_axial_offset*z_axis(q) - tip_x_bias*[1,0,0] (base frame, mm); positive bias advances the nominal FK target by +tip_x_bias along base +X (replaces legacy manual UI delta X = +bias)",
+  "physical_tip_model": "physical_tip = FK_nominal(q) + tip_axial_offset * z_axis(q) - tip_x_bias * [1, 0, 0] (base frame, mm); equivalently the IK/label target is effective_target = requested_target + [tip_x_bias, 0, 0]",
+  "l3_eff_mm_range": [
+    130.0,
+    165.0
+  ],
+  "stage_flags": {
+    "encoding": "[is_pregrasp, is_grasp]",
+    "grasp": [
+      0,
+      1
+    ],
+    "pregrasp": [
+      1,
+      0
+    ],
+    "approach": [
+      0,
+      0
+    ],
+    "thresholds_mm": [
+      -55.0,
+      -15.0
+    ]
+  },
+  "domain_randomisation": {
+    "servo_backlash_deg": 1.0,
+    "target_observation_noise_mm": 2.0,
+    "proprio_jitter_deg": 4.0
+  },
+  "expert": "accepted-API parity expert (env.solve_ik_expert, PWM-for-PWM equal to EyeInHandKinematics.solve_4axis_ik_pwms with preferred_pitch_deg=180.0 + tip_axial_offset_mm at target+[bias,0,0]) + continuous canonical teacher (env.solve_ik_canonical) + exact nearest-solution projection (env.solve_ik_projection).",
+  "training": {
+    "deterministic": {
+      "n": 300,
+      "median_mm": 0.2594,
+      "p95_mm": 0.4723,
+      "max_mm": 0.7516,
+      "mean_mm": 0.2696,
+      "soft_limit_violations": 0,
+      "soft_limit_violation_rate": 0.0,
+      "joint_limit_violations": 0,
+      "id4_nonzero": 0,
+      "id4_nonzero_rate": 0.0,
+      "wrist_roll_max_abs_rad": 0.0,
+      "max_abs_active_deg": 80.8333080722416,
+      "pwm_min": 901,
+      "pwm_max": 2053,
+      "tip_x_bias_mm_min": 0.0,
+      "tip_x_bias_mm_max": 35.0
+    },
+    "randomised": {
+      "n": 300,
+      "median_mm": 1.8518,
+      "p95_mm": 2.7242,
+      "max_mm": 3.3827,
+      "mean_mm": 1.8189,
+      "soft_limit_violations": 0,
+      "soft_limit_violation_rate": 0.0,
+      "joint_limit_violations": 0,
+      "id4_nonzero": 0,
+      "id4_nonzero_rate": 0.0,
+      "wrist_roll_max_abs_rad": 0.0,
+      "max_abs_active_deg": 80.82715407179943,
+      "pwm_min": 901,
+      "pwm_max": 2049,
+      "tip_x_bias_mm_min": 0.0,
+      "tip_x_bias_mm_max": 35.0
+    },
+    "zeroed_proprio": {
+      "n": 300,
+      "median_mm": 0.2576,
+      "p95_mm": 0.4854,
+      "max_mm": 0.6898,
+      "mean_mm": 0.272,
+      "soft_limit_violations": 0,
+      "soft_limit_violation_rate": 0.0,
+      "joint_limit_violations": 0,
+      "id4_nonzero": 0,
+      "id4_nonzero_rate": 0.0,
+      "wrist_roll_max_abs_rad": 0.0,
+      "max_abs_active_deg": 80.83422331759039,
+      "pwm_min": 901,
+      "pwm_max": 2053,
+      "tip_x_bias_mm_min": 0.0,
+      "tip_x_bias_mm_max": 35.0
+    },
+    "expert_floor_mm": {
+      "median": 0.2488,
+      "p95": 0.4724,
+      "max": 0.6183
+    },
+    "stage": "snap",
+    "iter": 130
+  },
+  "training_seed": 20261218,
+  "model_config": {
+    "hidden": [
+      512,
+      512,
+      256
+    ]
+  },
+  "parameters": 405764,
+  "provenance": {
+    "eye_in_hand_path": "D:\\c26_isaac\\.worktrees\\dsh2-policy-v3\\calibration\\eye_in_hand_c26_20261208.json",
+    "eye_in_hand_sha256": "3e0d149dbc5418c41f3344937b562704d29e380c5b61027dd1ed5ea65acf8753",
+    "intrinsics_path": "D:\\c26_isaac\\.worktrees\\dsh2-policy-v3\\calibration\\charuco_intrinsics_640x480.json",
+    "intrinsics_sha256": "619ebd9e2d24d6b560ce39d7810f55990be69a5f0739f08c3141a00906aabcbc",
+    "eye_in_hand_session_id": "eih_20261208T085843Z",
+    "T_cam2gripper_mm": [
+      [
+        -0.05551151482807178,
+        0.9941739000112539,
+        0.09239441681132995,
+        -19.369001994061634
+      ],
+      [
+        -0.9982631272897767,
+        -0.05709094396161769,
+        0.014537978236548092,
+        4.817787251591092
+      ],
+      [
+        0.019728162994249735,
+        -0.09142691427574504,
+        0.9956163512773822,
+        -70.93447940732666
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "desk_z_mm": -79.4,
+    "link_lengths_mm": [
+      100.0,
+      105.0,
+      88.0,
+      155.0
+    ],
+    "servo": {
+      "zero_pwm": 1500,
+      "us_per_deg": 7.407,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "min_pwm": 900,
+      "max_pwm": 2100,
+      "disabled_joint_index": 4,
+      "disabled_joint": "wrist_roll (ID 4)"
+    },
+    "joint_limit_deg": 81.00445524503847,
+    "target_box_mm": {
+      "x": [
+        150.0,
+        240.0
+      ],
+      "y": [
+        -80.0,
+        80.0
+      ],
+      "z": [
+        -75.0,
+        40.0
+      ]
+    },
+    "cube_grasp_z_mm": -64.4,
+    "backlash_deg": 1.0,
+    "target_obs_noise_mm": 2.0,
+    "preferred_pitch_deg": 180.0,
+    "tip_axial_offset_mm_range": [
+      -25.0,
+      10.0
+    ],
+    "tip_x_bias_mm_range": [
+      -10.0,
+      40.0
+    ],
+    "tip_x_bias_convention": "physical_tip = FK_nominal(q) + tip_axial_offset*z_axis(q) - tip_x_bias*[1,0,0] (base frame, mm); positive bias advances the commanded nominal FK point by +tip_x_bias along base +X, equivalent to legacy manual UI delta X = +bias",
+    "l3_nominal_mm": 155.0
+  },
+  "onnx": {
+    "path": "D:\\c26_isaac\\.validation\\visual-servo-nav-dsh-20261122\\arm-4dof-grasp-v3-20261218\\s2_ff_target_4dof_v3.onnx",
+    "file": "s2_ff_target_4dof_v3.onnx",
+    "bytes": 1632237,
+    "sha256": "18d4babb22d671d50d37965e688682e0efa770ab96b54637bfe099e88eafa938",
+    "opset": 17,
+    "ir_version": 8,
+    "producer": "pytorch 2.11.0",
+    "inputs": [
+      {
+        "name": "proprio",
+        "shape": [
+          1,
+          10
+        ],
+        "dtype": "float"
+      },
+      {
+        "name": "target",
+        "shape": [
+          1,
+          7
+        ],
+        "dtype": "float"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "target_joints",
+        "shape": [
+          1,
+          5
+        ],
+        "dtype": "float"
+      }
+    ],
+    "expected_inputs": [
+      {
+        "name": "proprio",
+        "shape": [
+          1,
+          10
+        ],
+        "dtype": "float"
+      },
+      {
+        "name": "target",
+        "shape": [
+          1,
+          7
+        ],
+        "dtype": "float"
+      }
+    ],
+    "expected_outputs": [
+      {
+        "name": "target_joints",
+        "shape": [
+          1,
+          5
+        ],
+        "dtype": "float"
+      }
+    ]
+  },
+  "parity": {
+    "path": "D:\\c26_isaac\\.validation\\visual-servo-nav-dsh-20261122\\arm-4dof-grasp-v3-20261218\\parity.npz",
+    "sha256": "d45c0df22f086124150bb8619138178397fe301e17756b7814e86d558d965f08",
+    "samples": 128,
+    "tolerance": 0.0001,
+    "max_abs_diff": 5.960464477539062e-07,
+    "torch_vs_onnx_passed": true,
+    "golden_id4_exactly_zero": true,
+    "golden_id4_nonzero_rows": 0,
+    "golden_active_within_pwm_limit": true,
+    "max_abs_active_deg": 80.768537388,
+    "joint_limit_deg": 81.00445524503847,
+    "pwm_min": 902,
+    "pwm_max": 2090,
+    "stage_flags_consistent": true,
+    "seed": 20261218,
+    "fixed_rows": 61,
+    "randomised_rows": 67,
+    "noise_rows": 64,
+    "official_tip_offsets_mm": [
+      0.0,
+      -10.0,
+      -20.0
+    ],
+    "official_tip_x_biases_mm": [
+      0.0,
+      25.0,
+      35.0
+    ],
+    "stage_height_rows_mm": [
+      -64.4,
+      -29.4,
+      20.0
+    ],
+    "stage_grasp_rows": 36,
+    "stage_pregrasp_rows": 39,
+    "stage_approach_rows": 53,
+    "tip_offset_mm_min": -24.059560775756836,
+    "tip_offset_mm_max": 9.72071647644043,
+    "tip_x_bias_mm_min": -9.751274108886719,
+    "tip_x_bias_mm_max": 39.377357482910156,
+    "input_envelope_ok": true
+  },
+  "gate": {
+    "median_mm_max": 0.5,
+    "p95_mm_max": 1.0,
+    "max_mm_max": 2.0,
+    "soft_limit_violations_max": 0,
+    "id4_nonzero_max": 0
+  },
+  "hardware_qualified": false,
+  "limitations": [
+    "Hardware qualification is NOT claimed by this artifact; only offline ONNX parity, kinematic and safety limits were verified.",
+    "No camera image input: the policy consumes the already-localised base-frame target from the Eye-in-Hand bridge (search640/grasp320 localisation unchanged).",
+    "tip_x_bias convention is the base-frame command-advance convention that replaces the legacy manual UI delta-X compensation: positive bias advances the nominal FK command by +bias along base +X; it is NOT a tool-frame rotation.",
+    "tip_x_bias_m and tip_axial_offset_m must be supplied by the upstream bridge; a wrong bias converts directly into equivalent millimetre tip error.",
+    "Targets outside the verified workspace / offset / bias envelopes are rejected by verify.py and the bridge solver before inference.",
+    "A static execution offset of about +-1 deg (servo backlash / arm compliance) remains a field-calibration item and is not compensated by this model."
+  ]
+}

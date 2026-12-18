@@ -1,0 +1,24 @@
+{
+  "schema": "c26-user-field-measurements-v1",
+  "source": "user measurements in this chat, 2026-10-11",
+  "units": "mm",
+  "target": {"shape": "cube", "colors": ["red", "blue"], "dimensions_mm": [25, 25, 25]},
+  "gripper": {"finger_length_mm": 60, "reported_opening_mm": 62, "inner_clearance_verified": false},
+  "new_mount": {
+    "camera_above_grasp_center_mm": 21,
+    "camera_to_held_cube_center_horizontal_distance_mm": 70,
+    "camera_to_closed_finger_tip_horizontal_distance_mm": 71,
+    "lateral_offset_mm": 0,
+    "camera_rotation_degrees": 180,
+    "camera_optical_axis_rotation": null,
+    "camera_to_gripper_transform_verified": false
+  },
+  "old_mount_measurements_superseded": true,
+  "channel_map": null,
+  "joint_directions": null,
+  "safe_limits_us": null,
+  "initial_commands_us": null,
+  "response_matrix": null,
+  "hardware_enabled": false,
+  "notes": "Measurements are initial geometry evidence, not a runtime pose or permission to move. Software 180-degree rotation changes pixel coordinates, not the physical optical axis."
+}

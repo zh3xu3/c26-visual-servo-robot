@@ -1,0 +1,66 @@
+{
+  "schema": "c26-charuco-intrinsics-v1",
+  "motion_enabled": false,
+  "board": {
+    "type": "ChArUco",
+    "squares_x": 7,
+    "squares_y": 5,
+    "square_length_mm": 25.624,
+    "marker_length_mm": 17.9368,
+    "dictionary": "DICT_4X4_50",
+    "legacy_pattern": true,
+    "ipad_scale_note": "Computed for 11-inch iPad Pro (2388/2420x1668 @264 PPI -> 25.624 mm; 11-inch iPad Air 2360x1640 -> 25.194 mm). Intrinsics K and D are mathematically invariant to uniform board scale."
+  },
+  "image_size": [
+    640,
+    480
+  ],
+  "rotation_degrees": 180,
+  "source_images": {
+    "total": 41,
+    "usable": 26,
+    "rejected_detection": 15,
+    "rejected_outliers": 0,
+    "directory": "/home/zh3/c26_calibration/vga640_sessions/train_20261123",
+    "local_mirror": "D:\\c26_isaac\\.validation\\charuco-intrinsics-640x480-20261123\\raw_images"
+  },
+  "camera_matrix": [
+    [
+      594.9499132283464,
+      0.0,
+      303.68019979053065
+    ],
+    [
+      0.0,
+      595.9042656735097,
+      223.13255307768637
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion_coefficients": [
+    -0.4871201186083882,
+    0.10240515223358085,
+    0.0016476413797425113,
+    -0.006288104213182141,
+    0.6502166812725788
+  ],
+  "reprojection": {
+    "rms_px": 0.4799421384484759,
+    "mean_view_rms_px": 0.4441346784050648,
+    "max_view_rms_px": 1.0307049751281738,
+    "holdout_train_rms_px": 0.48887050059980497,
+    "holdout_mean_rms_px": 0.4708458383878072,
+    "holdout_max_rms_px": 0.6876198649406433,
+    "max_board_tilt_deg": 22.452886855867963,
+    "accepted": true
+  },
+  "notes": [
+    "Detected on monotonic gamma-darkened copies (gamma 1.5-3.5) to undo iPad backlight bloom inside 4x4 ArUco markers; CharucoDetector subpixel corners used directly without re-running cornerSubPix on bloomed raw pixels.",
+    "Valid ONLY for fixed 640x480 OpenMV frames at the exact lens focus setting used during train_20261123.",
+    "If lens focus is changed later, re-run intrinsics calibration."
+  ]
+}

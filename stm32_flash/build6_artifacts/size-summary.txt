@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  40216	    468	  13856	  54540	   d50c	/mnt/d/c26_isaac/.worktrees/dsh-stm32-build6/stm32_flash/build6_artifacts/firmware.elf

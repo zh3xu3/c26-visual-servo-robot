@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C26 舵机ID辨识</title>
+<!-- Palette and type reference: ../c26-task-console/task.html. Explicit single-ID commissioning only. -->
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#101419;color:#e8edf2;--muted:#9aabb9;--line:#2e3c48;--accent:#88dfbe}*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:24px}header,.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:30px;margin:10px 0}h2{font-size:18px;margin:0 0 18px}p{color:var(--muted);line-height:1.65}.badge{border:1px solid var(--accent);border-radius:20px;padding:8px 14px;color:var(--accent)}main{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:20px}.card{padding:22px;background:#192129;border:1px solid var(--line);border-radius:12px}.full{grid-column:1/-1}label{display:block;margin:14px 0;color:var(--muted)}input,select,textarea{font:inherit;color:#e8edf2;background:#101419;border:1px solid var(--line);border-radius:7px;padding:10px;width:100%;min-height:44px;margin-top:6px}input[type=checkbox]{width:18px;min-height:18px;margin-right:8px;vertical-align:middle}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{font:inherit;padding:12px 18px;min-height:48px;border:1px solid var(--line);border-radius:8px;background:#101419;color:#e8edf2;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--accent);color:#10271e;font-weight:650}button.stop{background:#9d302a;border-color:#ffab9f;color:white;width:100%;font-weight:700;min-height:60px;margin-top:18px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.steps{display:flex;gap:12px;margin:16px 0}.steps button{flex:1;font-size:22px;min-height:70px}#target{font-size:34px;color:var(--accent);margin:15px 0}#error{color:#ffab9f;min-height:25px}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid var(--line);padding:12px 8px}th{color:var(--muted)}footer{color:var(--muted);font-size:13px;padding:20px 0}@media(max-width:720px){body{padding:14px}main{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:16px}}
+</style></head><body>
+<header><div><p>C26 / 现场手动辨识</p><h1>这个 ID 对应哪个关节？</h1></div><span id="mode" class="badge">连接中 · 默认锁定</span></header>
+<p>一次只测试一个候选 ID。没有扫描、居中或底盘按钮。若多个关节一起动，立即停止；指令目标不是实测位置。</p>
+<main data-screen-label="舵机辨识工作台"><section class="card"><h2>1．登记本次测试</h2>
+<label>候选 ID<select id="id"><option value="">请选择，尚未确认关节</option><option value="0">ID 0 / #000</option><option value="1">ID 1 / #001</option><option value="2">ID 2 / #002</option><option value="3">ID 3 / #003</option><option value="4">ID 4 / #004</option><option value="5">ID 5 / #005</option></select></label>
+<label>已知起始脉宽（μs）<input id="current" type="number" min="500" max="2500" placeholder="留空时不能发送；不要猜中位"></label>
+<div class="pair"><label>测试下限（μs）<input id="low" type="number" min="500" max="2500"></label><label>测试上限（μs）<input id="high" type="number" min="500" max="2500"></label></div>
+<p>500–2500 只是协议边界。本次窗口不超过 100 μs，且必须包含已知起始值。</p>
+<label><input id="known" type="checkbox">我确认起始值来自已知当前指令，不是估计值</label>
+<label><input id="onsite" type="checkbox">我在旁监督，底盘动力关闭，舵机测试范围已确认</label>
+<button id="configure" class="primary">登记并解锁本次小步</button><p id="error" role="alert"></p>
+</section><section class="card"><h2>2．小步测试并观察</h2><div id="target">— μs</div><p>上次命令目标 / 实际位置：unknown</p>
+<div class="steps"><button id="minus" disabled>−5 μs</button><button id="plus" disabled>+5 μs</button></div>
+<p id="status" role="status" aria-live="polite">未登记，不能发送动作。</p>
+<p>每次指令完成后恢复停止锁存；两次至少间隔 0.5 秒。记录目标不表示该舵机已经到位。</p>
+<button id="stop" class="stop">停止并锁定</button>
+<p>切换 ID、修改起始值或范围、刷新页面都会取消本次授权；不会恢复旧动作。</p>
+</section><section class="card full"><h2>3．记录对应关节</h2><div class="pair"><label>观察到的关节<select id="joint"><option value="">请选择</option><option>底座旋转</option><option>大臂</option><option>小臂</option><option>腕部俯仰</option><option>腕部旋转</option><option>夹爪</option><option>未观察到动作</option><option>多个关节同时动作</option></select></label><label>方向 / 现象备注<input id="note" maxlength="200" placeholder="例如：+5 时向左转"></label></div>
+<button id="label">记录对应关节</button><table><thead><tr><th>候选 ID</th><th>人工观察</th><th>备注</th></tr></thead><tbody id="rows"></tbody></table>
+</section></main><footer>这是临时单ID辨识工具，不是自动抓取入口。当前缺相机，不推断抓稳、角度或关节限位；未知起始值时保持锁定。</footer>
+<script>
+(()=>{'use strict';const e=id=>document.getElementById(id);let owner=null,grant=null,busy=false,epoch=0;
+const integer=id=>{const v=e(id).value.trim();return v===''?null:Number(v)};
+function draw(r){e('mode').textContent=r.hardware_mode?'实机手动辨识 · 底盘禁用':'模拟演示 · 不连接硬件';e('status').textContent=r.reason;e('target').textContent=(r.command_target??'—')+' μs';e('plus').disabled=e('minus').disabled=!r.configured||busy||!grant;const rows=e('rows');rows.replaceChildren();for(const[id,row]of Object.entries(r.labels||{})){const tr=document.createElement('tr');for(const v of [id,row.joint,row.note]){const td=document.createElement('td');td.textContent=v;tr.append(td)}rows.append(tr)}}
+async function request(path,data={},urgent=false){if(busy&&!urgent)return;const revision=epoch;busy=true;e('plus').disabled=e('minus').disabled=true;e('error').textContent='';try{const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner,...data})});const r=await res.json();if(revision!==epoch)return;if(!res.ok)throw Error(r.error||'请求失败');if(r.owner)owner=r.owner;if(r.grant)grant=r.grant;if(!r.configured)grant=null;busy=false;draw(r);return r}catch(err){if(revision===epoch){grant=null;e('error').textContent=err.message;e('status').textContent='请求未确认，请保持停止并重新核对';}}finally{if(revision===epoch)busy=false}}
+e('configure').onclick=()=>request('/configure',{id:integer('id'),current:integer('current'),low:integer('low'),high:integer('high'),known_current:e('known').checked,onsite:e('onsite').checked});
+for(const[id,delta]of [['minus',-5],['plus',5]])e(id).onclick=()=>request('/step',{grant,delta,request_id:crypto.randomUUID()});
+e('stop').onclick=()=>{epoch++;grant=null;request('/stop',{},true)};
+for(const id of ['id','current','low','high','known','onsite'])e(id).addEventListener('change',()=>{if(grant){epoch++;grant=null;request('/stop',{},true)}});
+e('label').onclick=()=>request('/label',{id:integer('id'),joint:e('joint').value,note:e('note').value});
+request('/session');
+})();
+</script></body></html>

@@ -1,0 +1,38 @@
+[Unit]
+Description=C26 auto-grasp supervised console (loopback 8099, boots idle & locked)
+Documentation=file:deploy/pi/verify-cold-boot.sh
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/zh3/c26_test_bench
+Environment=PYTHONPATH=/home/zh3/c26_test_bench
+Environment=PYTHONUNBUFFERED=1
+# Supervised search/orbit/grasp console, loopback only.
+#
+# PORT 8099 IS MUTUALLY EXCLUSIVE WITH c26-test-chassis.service: both bind 8099
+# (chassis_power_web.server --port 8099). THIS unit is the intended owner of 8099;
+# install-c26-test-hub.sh therefore never enables c26-test-chassis.service. If the
+# legacy jog panel is enabled at the same time one of the two fails to bind and the
+# cold-boot healthz gate becomes ambiguous, so keep chassis disabled.
+#
+# Boot state is idle/locked: AutoGraspSessionManager starts with running=false and
+# motion_enabled=false, and /healthz reports unlocked=false until an operator starts
+# a session (and 8095 stays locked as well). Reading /healthz opens no serial port.
+# The explicit --chassis-config is the CALIBRATED copy; the repository default
+# visual_servo_config.json has calibrated=false and must not be used for motion.
+# A missing/uncalibrated file degrades to dry-run instead of guessing signs.
+ExecStart=/home/zh3/c26_deploy/.venv/bin/python -B -m visual_servo_nav.auto_grasp_web --host 127.0.0.1 --port 8099 --chassis-config /home/zh3/c26_deploy/visual_servo_config_calibrated.json
+Restart=on-failure
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=read-only
+
+[Install]
+WantedBy=default.target

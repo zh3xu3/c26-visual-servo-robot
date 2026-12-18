@@ -1,0 +1,21 @@
+[Unit]
+Description=C26 Test Hub (loopback 8100, no motion)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/zh3/c26_test_bench
+Environment=PYTHONPATH=/home/zh3/c26_test_bench
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/zh3/c26_deploy/.venv/bin/python -B -m c26_test_hub --host 127.0.0.1 --port 8100 --reports /home/zh3/c26_deploy/test-hub/reports
+Restart=on-failure
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target

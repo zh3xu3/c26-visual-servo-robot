@@ -1,0 +1,93 @@
+{
+  "name": "c26-v4-substeps-offline",
+  "scope": "explicit Isaac simulation candidate for position goals and bounded fixed observation stress; hardware acceptance missing",
+  "motion_enabled": false,
+  "source_project": "D:/c26_isaac/c26_isaac",
+  "worker_model": "D:/c26_isaac/arm_runs/visual_alignment/20261013_navigation_completion/ppo-jointfixed-trial/worker-trial.onnx",
+  "worker_sha256": "0d2b54d15c0dc105240df9c79f73665158f6eea58fe7c6cd3f3c43264f097fb3",
+  "worker_input": "raw 70D; body-relative lidar, world-relative goal/velocity, positions recentered",
+  "worker_embedded_position_scale": 5.0,
+  "worker_embedded_goal_scale": 5.0,
+  "hierarchical_worker_adapter_goal_scale": 7.5,
+  "manager_base_position_goal_scale": 5.0,
+  "planner": "existing known-map A*, learned Manager direction bypassed",
+  "planner_resolution_m": 0.05,
+  "planner_vehicle_geometry_source": "simulation chassis URDF, not measured hardware",
+  "simulation_chassis_length_width_m": [
+    0.475,
+    0.37
+  ],
+  "planner_chassis_margin_m": 0.15,
+  "planner_box_radius_multiplier": 1.4142135623730951,
+  "max_subgoal_distance_m": 0.5,
+  "subgoal_reached_tolerance_m": 0.05,
+  "precision_feedback_switch_distance_m": 0.35,
+  "simulation_precision_breakaway_max_speed_mps": [
+    0.4,
+    0.5
+  ],
+  "linear_scale_mps": 0.8,
+  "angular_scale_radps": 0.5,
+  "arrival_threshold_m": 0.25,
+  "collision_done_threshold_m": 0.08,
+  "mass_reset": "restore nominal before randomization",
+  "joint_reset": "authored positions and velocities at episode start only",
+  "quaternion": "wxyz",
+  "lidar_self_filter": true,
+  "known_map_clearance_guard": true,
+  "tilt_stop_release_degrees": [
+    8.0,
+    3.0
+  ],
+  "qualification_tilt_limit_degrees": 20.0,
+  "qualification_evidence": "D:\\c26_isaac\\arm_runs\\visual_alignment\\20261015_offline_improvement\\qualification-v4.json",
+  "no_hardware_commands": true,
+  "physics_control_dt_seconds": 0.05,
+  "physics_dt_seconds": 0.01,
+  "physics_substeps": 5,
+  "preserve_vertical": true,
+  "preserve_roll_pitch": true,
+  "single_physics_scene": true,
+  "scene_isolation": "in-memory USD session layer only; empty unreferenced extra scenes; all children and relationship owners checked",
+  "visible_lookahead": false,
+  "all_substep_attitude_peaks": true,
+  "profile_application": "metadata only; no automatic loader or ROS support; use explicit validated paired_evaluation CLI flags",
+  "cli_module": "navigation_optimization.paired_evaluation",
+  "cli_flags": [
+    "--subgoal-cap",
+    ".5",
+    "--filter-self",
+    "--correct-pose",
+    "--strict-attitude",
+    "--planner-guidance",
+    "--angular-scale",
+    ".5",
+    "--clearance-guard",
+    "--preserve-vertical",
+    "--preserve-roll-pitch",
+    "--physics-substeps",
+    "5",
+    "--single-physics-scene"
+  ],
+  "qualification_full_seed": 20261029,
+  "qualification_near_seed": 20261030,
+  "full_source_version_note": "full before session-layer/all-prims guard refinement; current near and native session audit after refinement; actual isolated scene unchanged",
+  "stress_qualification_evidence": "D:\\c26_isaac\\arm_runs\\visual_alignment\\20261015_offline_improvement\\stress-qualification-v4.json",
+  "stress_full_seed": 20261031,
+  "stress_near_seed": 20261032,
+  "stress_contract": {
+    "lidar_std_m": 0.03,
+    "position_bias_m": [
+      0.03,
+      -0.03
+    ],
+    "yaw_bias_rad": 0.03,
+    "command_delay_max_steps": 4,
+    "counters": {
+      "worker_observations": 30911,
+      "planner_updates": 5678
+    },
+    "noise_seed_policy": "one shared RNG stream; different episode lengths change later noise sequences; not paired noise trajectories",
+    "scope": "planner start and local Worker measured-input perturbations; terminal success and known-map clearance guard retain true pose; not full uncertain localization simulation"
+  }
+}

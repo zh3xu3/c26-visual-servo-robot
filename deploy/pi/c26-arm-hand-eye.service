@@ -1,0 +1,34 @@
+[Unit]
+Description=C26 arm + eye-in-hand station (loopback 8095, boots LOCKED, no motion)
+Documentation=file:deploy/pi/verify-cold-boot.sh
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/zh3/c26_test_bench
+Environment=PYTHONPATH=/home/zh3/c26_test_bench
+Environment=PYTHONUNBUFFERED=1
+# Supervised hand-eye station, loopback only.
+#
+# --hardware only selects the real STM32 wire factory. The controller still boots
+# with unlocked=false (calibration/arm_hand_eye_web.py: ArmHandEyeController starts
+# locked) and opens /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 lazily on an
+# on-site UI unlock, so a cold boot cannot emit a single servo frame and the STM32
+# serial stays unheld (verify-cold-boot.sh proves holders=0).
+# The service user must already be in the `dialout` group; this unit grants no
+# device access on its own and never enables a motion/arming flag.
+ExecStart=/home/zh3/c26_deploy/.venv/bin/python -B -m calibration.arm_hand_eye_web --host 127.0.0.1 --port 8095 --hardware --storage /home/zh3/c26_deploy/test-hub/hand_eye_arm
+Restart=on-failure
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/zh3/c26_deploy/test-hub/hand_eye_arm
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C26 底盘动力测试 · 架空点动</title>
+<!-- Palette reference: ../c26-servo-identify/index.html. Manual powered chassis test only. -->
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#101419;color:#e8edf2;--muted:#9aabb9;--line:#2e3c48;--accent:#88dfbe;--warn:#ffab9f;--danger:#9d302a}*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:24px}header{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:28px;margin:10px 0}h2{font-size:17px;margin:0 0 14px}p{color:var(--muted);line-height:1.65;margin:8px 0}.badge{border:1px solid var(--accent);border-radius:20px;padding:8px 14px;color:var(--accent);white-space:nowrap}.badge.locked{border-color:var(--warn);color:var(--warn)}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card{padding:20px;background:#192129;border:1px solid var(--line);border-radius:12px}.full{grid-column:1/-1}label{display:block;margin:10px 0;color:var(--muted)}input[type=checkbox]{width:18px;height:18px;margin-right:8px;vertical-align:middle}button{font:inherit;padding:12px 16px;min-height:48px;border:1px solid var(--line);border-radius:8px;background:#101419;color:#e8edf2;cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}button.primary{background:var(--accent);color:#10271e;font-weight:650}button.stop{background:var(--danger);border-color:var(--warn);color:#fff;font-weight:700;width:100%;min-height:64px;font-size:18px;margin-top:14px}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.jog{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.jog button{min-height:64px;font-size:15px;touch-action:none;user-select:none}.jog button.active{background:var(--accent);color:#10271e;font-weight:700}table{border-collapse:collapse;width:100%;font-size:14px}table.status{table-layout:fixed}table.status th{width:136px;white-space:nowrap}table.status td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 6px}th{color:var(--muted);font-weight:500}td.num{font-variant-numeric:tabular-nums}#error{color:var(--warn);min-height:44px;margin-top:8px}#feedback{color:var(--accent);min-height:44px;margin-top:6px}footer{color:var(--muted);font-size:13px;padding:20px 0;line-height:1.7}code{background:#101419;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);margin-right:6px}.dot.on{background:var(--accent)}.dot.off{background:var(--warn)}@media(max-width:760px){body{padding:14px}main{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head><body>
+<header><div><p style="margin:0">C26 / 底盘动力测试</p><h1>架空四轮点动</h1></div>
+<span id="mode" class="badge locked">连接中 · 默认锁定</span></header>
+
+<p><strong>未解锁</strong>时后端不会向电机写入任何非零速度。本页是首轮架空验收工具，不做落地行驶。<strong>实测轮速</strong>在本项目中不可得，页面一律显示未知，不推算。</p>
+
+<main>
+<section class="card"><h2>1．状态</h2>
+<table class="status">
+<tr><th>模式</th><td id="mode_label">—</td></tr>
+<tr><th>串口连接</th><td><span id="serial_dot" class="dot"></span><span id="serial_text">—</span></td></tr>
+<tr><th>解锁回执</th><td><span id="armed_dot" class="dot"></span><span id="armed_text">—</span></td></tr>
+<tr><th>当前请求</th><td id="current_request">—</td></tr>
+<tr><th>四轮命令 (vx, vy, ω)</th><td id="wheel_commands" class="num">—</td></tr>
+<tr><th>预期轮序符号</th><td id="wheel_signs" class="num">—</td></tr>
+<tr><th>实测轮速</th><td id="measured">未知 · 本协议无轮速遥测</td></tr>
+<tr><th>最近停机原因</th><td id="stop_reason">—</td></tr>
+</table>
+<p><span id="locked_dot" class="dot off"></span><span id="locked_text">已锁定</span></p>
+</section>
+
+<section class="card"><h2>2．开始架空测试</h2>
+<label><input id="tethered" type="checkbox">四轮已完全离地，车架已固定</label>
+<label><input id="powercut" type="checkbox">现场有人守物理断电开关，随时可用</label>
+<button id="unlock" class="primary">申请解锁本次点动</button>
+<p>每次点动都在后端发起一次有界解锁握手；回执缺失、超时或断线则保持锁定。每次停机后需重新解锁。</p>
+<p id="feedback" role="status"></p>
+<p id="error" role="alert"></p>
+</section>
+
+<section class="card full"><h2>3．按住点动（松开即停 · 支持键盘 WASD / QE / 空格急停）</h2>
+<div class="jog">
+<button id="turn_left" data-dir="turn_left" disabled>↺ 左转 (Q)</button>
+<button id="forward" data-dir="forward" disabled>▲ 前进 (W)</button>
+<button id="turn_right" data-dir="turn_right" disabled>↻ 右转 (E)</button>
+<button id="left" data-dir="left" disabled>◀ 左移 (A)</button>
+<button id="stop" disabled>停止 (Space)</button>
+<button id="right" data-dir="right" disabled>▶ 右移 (D)</button>
+<span></span>
+<button id="backward" data-dir="backward" disabled>▼ 后退 (S)</button>
+<span></span>
+</div>
+<p id="limits"></p>
+<p>解锁后可按住按钮或键盘 <code>W/A/S/D/Q/E</code> 点动，松开或按 <code>Space</code> 立即停机锁定。单次最多按住 0.5 秒（计时由树莓派执行），切换标签页、断网、失焦都会停机。</p>
+<button id="stop_button" class="stop">停止并锁定 (Space)</button>
+</section>
+
+<section class="card full"><h2>4．六方向轮序预期</h2>
+<table><thead><tr><th>动作</th><th>(vx, vy, ω)</th><th>FL</th><th>FR</th><th>RL</th><th>RR</th></tr></thead>
+<tbody id="directions"></tbody></table>
+<p>轮序符号由 <code>wheel_speeds</code> 公式离线推导，仅表示<strong>预期</strong>。实际方向必须逐轮目视核对并填入现场验收表。</p>
+</section>
+</main>
+<footer>
+本页仅用于首轮架空验收：不接机械臂、夹爪与视觉导航，不提供串口选择、原始协议发送或在线改限速。首轮无需刷写 STM32。<br>
+物理停转由人或真实轮速反馈确认；页面只展示确认收到的协议状态。主机断电或服务被强杀时，由板端看门狗与现场物理断电兜底。
+</footer>
+<script>
+(()=>{'use strict';
+const e=id=>document.getElementById(id);
+let owner=null,grant=null,epoch=0,busy=false,sequence=0,requestId=null,held=null,holding=false;
+
+const LABELS={forward:'前进',backward:'后退',left:'左移',right:'右移',turn_left:'左转',turn_right:'右转'};
+
+function draw(s){
+  const locked=!!s.locked;
+  e('mode').textContent=(s.mode_label==='real_tethered'?'实机架空':'假串口')+(locked?' · 已锁定':' · 已解锁');
+  e('mode').className='badge'+(locked?' locked':'');
+  e('mode_label').textContent=s.mode_label==='real_tethered'?'实机架空（真实串口）':'假串口（离线演示）';
+  e('serial_dot').className='dot '+(s.closed?'off':'on');
+  e('serial_text').textContent=s.closed?'已关闭':(s.hardware_mode?'已连接':'假串口已就绪');
+  e('armed_dot').className='dot '+(s.unlock_confirmed?'on':'off');
+  e('armed_text').textContent=s.unlock_confirmed?'已收到 @C26:ARMED:1!':'无回执';
+  e('current_request').textContent=s.current_direction?LABELS[s.current_direction]+' / '+String(s.current_request||'').slice(0,8):'—';
+  e('current_request').title=s.current_request||'';
+  e('wheel_commands').textContent=s.wheel_commands?('vx='+s.wheel_commands[0].toFixed(3)+'  vy='+s.wheel_commands[1].toFixed(3)+'  ω='+s.wheel_commands[2].toFixed(3)):'—';
+  e('wheel_signs').textContent=s.expected_wheel_signs?s.expected_wheel_signs.join(' / '):'—';
+  e('measured').textContent=s.measured_wheels_known?String(s.measured_wheel_speeds):'未知 · 本协议无轮速遥测';
+  const REASONS={released:'松开按键',operator:'操作员停机',hold_cap:'达到单次时长上限',lease_expired:'保活租约超时',arm_timeout:'解锁回执超时',serial_error:'串口异常',session_taken:'控制权被其他窗口接管',service_exit:'服务退出',net_loss:'网络中断'};
+  e('stop_reason').textContent=s.last_stop_reason?(REASONS[s.last_stop_reason]||s.last_stop_reason):'—';
+  e('locked_dot').className='dot '+(locked?'off':'on');
+  e('locked_text').textContent=locked?'已锁定：不发送非零速度':'已解锁：等待按住动作';
+  e('limits').textContent='命令上限：线速度 '+s.linear_limit+' m/s，偏航 '+s.yaw_limit+' rad/s，单次 '+s.max_jog_s+' s，租约 '+s.lease_timeout_s+' s。';
+  const canJog=!locked&&!!grant&&!busy;
+  for(const dir of Object.keys(LABELS))e(dir).disabled=!canJog;
+  e('stop').disabled=!canJog;
+  e('stop_button').disabled=false;
+}
+
+function reset(){grant=null;held=null;holding=false;sequence=0;requestId=null;
+  for(const dir of Object.keys(LABELS)){e(dir).classList.remove('active');e(dir).disabled=true}
+  e('stop').disabled=true}
+
+function formatError(status,raw){
+  if(status===409||/stale session/i.test(raw||''))return '当前会话已失效（可能被其他标签页接管或服务已重启），请刷新页面重新获取控制权。';
+  if(/tethered|power_cutoff|confirm/i.test(raw||''))return '解锁被拒绝：请先勾选全部两项安全确认（'+raw+'）';
+  if(raw)return '请求被拒绝：'+raw;
+  return '请求失败（HTTP '+status+'）';
+}
+
+async function request(path,data={},urgent=false){
+  if(busy&&!urgent)return null;
+  const revision=epoch;busy=true;e('error').textContent='';
+  try{
+    let res;
+    try{
+      res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(Object.assign({owner},data)),keepalive:urgent});
+    }catch(netErr){
+      throw Error('连接错误：无法连接后端（'+(netErr&&netErr.message?netErr.message:'网络异常')+'）');
+    }
+    let body={};try{body=await res.json()}catch(_){body={}}
+    if(revision!==epoch&&!urgent)return null;
+    if(!res.ok)throw Error(formatError(res.status,body.error));
+    if(body.owner)owner=body.owner;
+    if(body.grant)grant=body.grant;
+    if(revision===epoch)busy=false;
+    if(body.state)draw(body.state);else draw(body);
+    return body;
+  }catch(err){
+    if(revision===epoch){e('feedback').textContent='';e('error').textContent=err.message;reset()}
+    return null;
+  }finally{if(revision===epoch)busy=false}
+}
+
+async function poll(){
+  try{const res=await fetch('state',{cache:'no-store'});
+    const s=await res.json();
+    draw(s);
+    if(s.locked&&!s.current_request){reset();if(e('feedback').textContent&&s.last_stop_reason)e('feedback').textContent='';}
+  }catch(_){e('serial_dot').className='dot off';e('serial_text').textContent='后端不可达'}
+}
+
+e('unlock').onclick=async()=>{
+  e('feedback').textContent='';
+  e('error').textContent='';
+  reset();
+  const tethered=e('tethered');
+  const powercut=e('powercut');
+  const body=await request('unlock',{
+    tethered_confirmed:!!(tethered&&tethered.checked),
+    power_cutoff_confirmed:!!(powercut&&powercut.checked)});
+  if(body&&body.grant&&!body.locked&&body.unlock_confirmed){
+    e('feedback').textContent='解锁成功：已收到回执，可按住下方方向键点动（松开即停）。';
+  }
+};
+
+function beginHold(dir){
+  if(holding)return;
+  holding=true;held=dir;sequence=1;requestId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
+  e(dir).classList.add('active');
+  request('jog',{grant,request_id:requestId,direction:dir,sequence,phase:'start'});
+}
+
+function endHold(reason){
+  if(!holding){return}
+  holding=false;held=null;
+  for(const dir of Object.keys(LABELS))e(dir).classList.remove('active');
+  epoch++;
+  grant=null;e('stop').disabled=true;
+  for(const dir of Object.keys(LABELS))e(dir).disabled=true;
+  request('stop',{},true);
+}
+
+for(const dir of Object.keys(LABELS)){
+  const button=e(dir);
+  button.addEventListener('pointerdown',ev=>{ev.preventDefault();beginHold(dir)});
+  button.addEventListener('pointerup',ev=>{ev.preventDefault();endHold('released')});
+  button.addEventListener('pointerleave',()=>{if(holding&&held===dir)endHold('released')});
+  button.addEventListener('pointercancel',()=>{if(holding&&held===dir)endHold('released')});
+  button.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.repeat){ev.preventDefault();beginHold(dir)}});
+  button.addEventListener('keyup',ev=>{if(ev.key==='Enter'){ev.preventDefault();endHold('released')}});
+  button.addEventListener('contextmenu',ev=>ev.preventDefault());
+}
+
+const KEY_DIRS={w:'forward',s:'backward',a:'left',d:'right',q:'turn_left',e:'turn_right'};
+window.addEventListener('keydown',ev=>{
+  if(ev.ctrlKey||ev.altKey||ev.metaKey)return;
+  const tag=ev.target&&ev.target.tagName;
+  if(tag==='INPUT'&&ev.target.type!=='checkbox')return;
+  if(ev.code==='Space'||ev.key===' '){
+    if(tag==='INPUT'&&ev.target.type==='checkbox')return;
+    ev.preventDefault();
+    epoch++;reset();request('stop',{},true);
+    return;
+  }
+  const dir=KEY_DIRS[(ev.key||'').toLowerCase()];
+  if(dir&&!ev.repeat&&!e(dir).disabled){
+    ev.preventDefault();
+    beginHold(dir);
+  }
+});
+window.addEventListener('keyup',ev=>{
+  const dir=KEY_DIRS[(ev.key||'').toLowerCase()];
+  if(dir&&holding&&held===dir){
+    ev.preventDefault();
+    endHold('released');
+  }
+});
+
+e('stop').onclick=()=>endHold('operator');
+e('stop_button').onclick=()=>{epoch++;reset();request('stop',{},true)};
+window.addEventListener('blur',()=>endHold('released'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)endHold('released')});
+window.addEventListener('pagehide',()=>endHold('released'));
+
+// Keepalive while held; also drives the backend hold-cap timer.
+setInterval(()=>{
+  if(!holding||!grant||!held)return;
+  sequence+=1;
+  request('jog',{grant,request_id:requestId,direction:held,sequence,phase:'keepalive'},true);
+},60);
+setInterval(poll,300);
+
+(async()=>{
+  try{
+    const res=await fetch('session',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    const body=await res.json();
+    if(body.owner)owner=body.owner;
+    draw(body);
+  }catch(_){e('error').textContent='无法连接后端'}
+  const DIRS=[['forward','前进',[1,1,1,1]],['backward','后退',[-1,-1,-1,-1]],
+    ['left','左移',[-1,1,1,-1]],['right','右移',[1,-1,-1,1]],
+    ['turn_left','左转',[-1,1,-1,1]],['turn_right','右转',[1,-1,1,-1]]];
+  const body=e('directions');body.replaceChildren();
+  for(const[label,name,signs]of DIRS){
+    const tr=document.createElement('tr');
+    for(const value of [name,'',...signs.map(s=>s>0?'+':'−')]){
+      const td=document.createElement('td');td.textContent=value;
+      if(typeof value==='string'&&value.match(/^[+−]$/))td.className='num';
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+})();
+})();
+</script></body></html>

@@ -1,0 +1,46 @@
+{
+  "schema": "c26-visual-servo-config-v1",
+  "calibrated": false,
+  "rotation_degrees": 180,
+  "color": "red",
+  "arm_cruise_pwm": {
+    "0": 1500,
+    "1": 1500,
+    "2": 1500,
+    "3": 1500,
+    "4": 1500,
+    "5": 1500
+  },
+  "target": {
+    "cx_target": 160,
+    "y_bottom_target": 200,
+    "y_near_thresh": 150
+  },
+  "gains": {
+    "kp_w": 0.004,
+    "kp_x": 0.003,
+    "kp_y": 0.003,
+    "kp_x_slow": 0.002
+  },
+  "limits": {
+    "max_vx": 0.12,
+    "max_vy": 0.08,
+    "max_omega": 0.25,
+    "max_vx_slow": 0.06,
+    "tol_x": 12,
+    "tol_y": 8,
+    "arrived_confirm_frames": 5
+  },
+  "safety": {
+    "target_loss_timeout_s": 0.3,
+    "frame_max_age_s": 0.75,
+    "task_timeout_s": 30,
+    "max_jump_px": 60,
+    "min_lidar_m": 0.15
+  },
+  "signs": {
+    "vx": 1,
+    "vy": 1,
+    "omega": 1
+  }
+}

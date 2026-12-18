@@ -1,0 +1,923 @@
+{
+  "schema": "c26-hand-eye-outlier-audit-v1",
+  "task_id": "C26-OPT2-POLICY-V3-CALIB-20261218",
+  "generated_at_utc": "2026-12-17T17:18:25Z",
+  "read_only": true,
+  "calibration": {
+    "path": "D:\\c26_isaac\\.worktrees\\dsh2-policy-v3\\calibration\\eye_in_hand_c26_20261208.json",
+    "sha256": "3e0d149dbc5418c41f3344937b562704d29e380c5b61027dd1ed5ea65acf8753",
+    "size_bytes": 4524,
+    "mtime_ns_before": 1797526840988214700,
+    "read_only": true,
+    "sha256_after_audit": "3e0d149dbc5418c41f3344937b562704d29e380c5b61027dd1ed5ea65acf8753",
+    "untouched": true,
+    "session_id": "eih_20261208T085843Z",
+    "samples_count": 9,
+    "T_cam2gripper_mm": [
+      [
+        -0.05551151482807178,
+        0.9941739000112539,
+        0.09239441681132995,
+        -19.369001994061634
+      ],
+      [
+        -0.9982631272897767,
+        -0.05709094396161769,
+        0.014537978236548092,
+        4.817787251591092
+      ],
+      [
+        0.019728162994249735,
+        -0.09142691427574504,
+        0.9956163512773822,
+        -70.93447940732666
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation_mm": [
+      -19.369,
+      4.818,
+      -70.934
+    ],
+    "euler_xyz_deg": [
+      -5.247,
+      -1.13,
+      -93.183
+    ]
+  },
+  "baseline": {
+    "json_gate": {
+      "mean_board_base_mm": [
+        207.69,
+        8.3,
+        -79.4
+      ],
+      "median_err_mm": 1.302,
+      "p95_err_mm": 2.532,
+      "max_err_mm": 2.999,
+      "gate_median_mm": 2.0,
+      "gate_max_mm": 3.0,
+      "passed": true
+    },
+    "stored_error_stats": {
+      "n": 9,
+      "median_mm": 1.302,
+      "p95_mm": 2.5326,
+      "max_mm": 2.999,
+      "mean_mm": 1.4844
+    },
+    "recomputed_error_stats_vs_mean": {
+      "n": 9,
+      "median_mm": 1.3002,
+      "p95_mm": 2.5341,
+      "max_mm": 3.0011,
+      "mean_mm": 1.4837
+    },
+    "recomputed_mean_board_base_mm": [
+      207.69,
+      8.297778,
+      -79.403333
+    ],
+    "json_mean_board_base_mm": [
+      207.69,
+      8.3,
+      -79.4
+    ],
+    "per_sample": [
+      {
+        "id": 1,
+        "stored_err_mm": 2.999,
+        "pred_board_base_mm": [
+          205.99,
+          9.24,
+          -81.69
+        ],
+        "residual_vs_recomputed_mean_mm": 3.0011,
+        "residual_vector_mm": [
+          -1.7,
+          0.9422,
+          -2.2867
+        ]
+      },
+      {
+        "id": 2,
+        "stored_err_mm": 1.009,
+        "pred_board_base_mm": [
+          208.5,
+          7.69,
+          -79.43
+        ],
+        "residual_vs_recomputed_mean_mm": 1.013,
+        "residual_vector_mm": [
+          0.81,
+          -0.6078,
+          -0.0267
+        ]
+      },
+      {
+        "id": 3,
+        "stored_err_mm": 1.7,
+        "pred_board_base_mm": [
+          207.56,
+          9.44,
+          -80.65
+        ],
+        "residual_vs_recomputed_mean_mm": 1.6958,
+        "residual_vector_mm": [
+          -0.13,
+          1.1422,
+          -1.2467
+        ]
+      },
+      {
+        "id": 4,
+        "stored_err_mm": 1.24,
+        "pred_board_base_mm": [
+          207.65,
+          8.68,
+          -78.23
+        ],
+        "residual_vs_recomputed_mean_mm": 1.2347,
+        "residual_vector_mm": [
+          -0.04,
+          0.3822,
+          1.1733
+        ]
+      },
+      {
+        "id": 5,
+        "stored_err_mm": 0.673,
+        "pred_board_base_mm": [
+          208.09,
+          8.02,
+          -78.94
+        ],
+        "residual_vs_recomputed_mean_mm": 0.6722,
+        "residual_vector_mm": [
+          0.4,
+          -0.2778,
+          0.4633
+        ]
+      },
+      {
+        "id": 6,
+        "stored_err_mm": 1.615,
+        "pred_board_base_mm": [
+          208.57,
+          7.47,
+          -78.33
+        ],
+        "residual_vs_recomputed_mean_mm": 1.6161,
+        "residual_vector_mm": [
+          0.88,
+          -0.8278,
+          1.0733
+        ]
+      },
+      {
+        "id": 7,
+        "stored_err_mm": 1.302,
+        "pred_board_base_mm": [
+          206.63,
+          7.59,
+          -79.66
+        ],
+        "residual_vs_recomputed_mean_mm": 1.3002,
+        "residual_vector_mm": [
+          -1.06,
+          -0.7078,
+          -0.2567
+        ]
+      },
+      {
+        "id": 12,
+        "stored_err_mm": 1.833,
+        "pred_board_base_mm": [
+          208.34,
+          9.14,
+          -77.91
+        ],
+        "residual_vs_recomputed_mean_mm": 1.8335,
+        "residual_vector_mm": [
+          0.65,
+          0.8422,
+          1.4933
+        ]
+      },
+      {
+        "id": 19,
+        "stored_err_mm": 0.989,
+        "pred_board_base_mm": [
+          207.88,
+          7.41,
+          -79.79
+        ],
+        "residual_vs_recomputed_mean_mm": 0.9868,
+        "residual_vector_mm": [
+          0.19,
+          -0.8878,
+          -0.3867
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "loo": {
+    "method": "leave-one-out: exclude one sample id, refit stationary board origin as the unweighted mean of the remaining base-frame predictions, then recompute median/p95/max error on the remaining samples and the base-frame translation shift of the refit point",
+    "baseline_point_mm": [
+      207.69,
+      8.297778,
+      -79.403333
+    ],
+    "baseline_recomputed_error_stats": {
+      "n": 9,
+      "median_mm": 1.3002,
+      "p95_mm": 2.5341,
+      "max_mm": 3.0011,
+      "mean_mm": 1.4837
+    },
+    "entries": [
+      {
+        "excluded_id": 1,
+        "excluded_err_mm": 2.999,
+        "remaining_ids": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12,
+          19
+        ],
+        "refit_board_base_mm": [
+          207.9025,
+          8.18,
+          -79.1175
+        ],
+        "remaining_error_stats": {
+          "n": 8,
+          "median_mm": 1.1512,
+          "p95_mm": 1.8699,
+          "max_mm": 2.0133,
+          "mean_mm": 1.1979
+        },
+        "all_sample_error_stats_vs_refit_point": {
+          "n": 9,
+          "median_mm": 1.2529,
+          "p95_mm": 2.8311,
+          "max_mm": 3.3762,
+          "mean_mm": 1.4399
+        },
+        "heldout_residual_mm": 3.3762,
+        "delta_vs_baseline": {
+          "median_delta_mm": -0.149,
+          "p95_delta_mm": -0.6642,
+          "max_delta_mm": -0.9878,
+          "mean_delta_mm": -0.2858,
+          "median_change_pct": -11.46,
+          "p95_change_pct": -26.21,
+          "max_change_pct": -32.915
+        },
+        "t_cam2base_translation_shift": {
+          "translation_mm": [
+            0.2125,
+            -0.117778,
+            0.285833
+          ],
+          "translation_norm_mm": 0.375138,
+          "rotation_deg": 0.0,
+          "rotation_observable": false,
+          "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+        },
+        "gate_passed_on_remaining": true
+      },
+      {
+        "excluded_id": 2,
+        "excluded_err_mm": 1.009,
+        "remaining_ids": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12,
+          19
+        ],
+        "refit_board_base_mm": [
+          207.58875,
+          8.37375,
+          -79.4
+        ],
+        "remaining_error_stats": {
+          "n": 8,
+          "median_mm": 1.4543,
+          "p95_mm": 2.5433,
+          "max_mm": 2.9241,
+          "mean_mm": 1.5546
+        },
+        "all_sample_error_stats_vs_refit_point": {
+          "n": 9,
+          "median_mm": 1.2653,
+          "p95_mm": 2.489,
+          "max_mm": 2.9241,
+          "mean_mm": 1.5085
+        },
+        "heldout_residual_mm": 1.1396,
+        "delta_vs_baseline": {
+          "median_delta_mm": 0.1541,
+          "p95_delta_mm": 0.0092,
+          "max_delta_mm": -0.077,
+          "mean_delta_mm": 0.0709,
+          "median_change_pct": 11.852,
+          "p95_change_pct": 0.363,
+          "max_change_pct": -2.566
+        },
+        "t_cam2base_translation_shift": {
+          "translation_mm": [
+            -0.10125,
+            0.075972,
+            0.003333
+          ],
+          "translation_norm_mm": 0.126627,
+          "rotation_deg": 0.0,
+          "rotation_observable": false,
+          "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+        },
+        "gate_passed_on_remaining": true
+      },
+      {
+        "excluded_id": 3,
+        "excluded_err_mm": 1.7,
+        "remaining_ids": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          12,
+          19
+        ],
+        "refit_board_base_mm": [
+          207.70625,
+          8.155,
+          -79.2475
+        ],
+        "remaining_error_stats": {
+          "n": 8,
+          "median_mm": 1.215,
+          "p95_mm": 2.6868,
+          "max_mm": 3.1762,
+          "mean_mm": 1.4005
+        },
+        "all_sample_error_stats_vs_refit_point": {
+          "n": 9,
+          "median_mm": 1.2836,
+          "p95_mm": 2.6689,
+          "max_mm": 3.1762,
+          "mean_mm": 1.4569
+        },
+        "heldout_residual_mm": 1.9078,
+        "delta_vs_baseline": {
+          "median_delta_mm": -0.0852,
+          "p95_delta_mm": 0.1527,
+          "max_delta_mm": 0.1751,
+          "mean_delta_mm": -0.0832,
+          "median_change_pct": -6.553,
+          "p95_change_pct": 6.026,
+          "max_change_pct": 5.835
+        },
+        "t_cam2base_translation_shift": {
+          "translation_mm": [
+            0.01625,
+            -0.142778,
+            0.155833
+          ],
+          "translation_norm_mm": 0.211975,
+          "rotation_deg": 0.0,
+          "rotation_observable": false,
+          "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+        },
+        "gate_passed_on_remaining": false
+      },
+      {
+        "excluded_id": 4,
+        "excluded_err_mm": 1.24,
+        "remaining_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          12,
+          19
+        ],
+        "refit_board_base_mm": [
+          207.695,
+          8.25,
+          -79.55
+        ],
+        "remaining_error_stats": {
+          "n": 8,
+          "median_mm": 1.4419,
+          "p95_mm": 2.5823,
+          "max_mm": 2.9098,
+          "mean_mm": 1.5129
+        },
+        "all_sample_error_stats_vs_refit_point": {
+          "n": 9,
+          "median_mm": 1.389,
+          "p95_mm": 2.5356,
+          "max_mm": 2.9098,
+          "mean_mm": 1.4991
+        },
+        "heldout_residual_mm": 1.389,
+        "delta_vs_baseline": {
+          "median_delta_mm": 0.1417,
+          "p95_delta_mm": 0.0482,
+          "max_delta_mm": -0.0913,
+          "mean_delta_mm": 0.0292,
+          "median_change_pct": 10.898,
+          "p95_change_pct": 1.902,
+          "max_change_pct": -3.042
+        },
+        "t_cam2base_translation_shift": {
+          "translation_mm": [
+            0.005,
+            -0.047778,
+            -0.146667
+          ],
+          "translation_norm_mm": 0.154333,
+          "rotation_deg": 0.0,
+          "rotation_observable": false,
+          "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+        },
+        "gate_passed_on_remaining": true
+      },
+      {
+        "excluded_id": 5,
+        "excluded_err_mm": 0.673,
+        "remaining_ids": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          12,
+          19
+        ],
+        "refit_board_base_mm": [
+          207.64,
+          8.3325,
+          -79.46125
+        ],
+        "remaining_error_stats": {
+          "n": 8,
+          "median_mm": 1.453,
+          "p95_mm": 2.5559,
+          "max_mm": 2.9178,
+          "mean_mm": 1.5948
+        },
+        "all_sample_error_stats_vs_refit_point": {
+          "n": 9,
+          "median_mm": 1.2794,
+          "p95_mm": 2.5042,
+          "max_mm": 2.9178,
+          "mean_mm": 1.5016
+        },
+        "heldout_residual_mm": 0.7562,
+        "delta_vs_baseline": {
+          "median_delta_mm": 0.1528,
+          "p95_delta_mm": 0.0218,
+          "max_delta_mm": -0.0833,
+          "mean_delta_mm": 0.1111,
+          "median_change_pct": 11.752,
+          "p95_change_pct": 0.86,
+          "max_change_pct": -2.776
+        },
+        "t_cam2base_translation_shift": {
+          "translation_mm": [
+            -0.05,
+            0.034722,
+            -0.057917
+          ],
+          "translation_norm_mm": 0.084024,
+          "rotation_deg": 0.0,
+          "rotation_observable": false,
+          "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+        },
+        "gate_passed_on_remaining": true
+      },
+      {
+        "excluded_id": 6,
+        "excluded_err_mm": 1.615,
+        "remaining_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          12,
+          19
+        ],
+        "refit_board_base_mm": [
+          207.58,
+          8.40125,
+          -79.5375
+        ],
+        "remaining_error_stats": {
+          "n": 8,
+          "median_mm": 1.297,
+          "p95_mm": 2.5027,
+          "max_mm": 2.8044,
+          "mean_mm": 1.4962
+        },
+        "all_sample_error_stats_vs_refit_point": {
+          "n": 9,
+          "median_mm": 1.3387,
+          "p95_mm": 2.4595,
+          "max_mm": 2.8044,
+          "mean_mm": 1.532
+        },
+        "heldout_residual_mm": 1.8181,
+        "delta_vs_baseline": {
+          "median_delta_mm": -0.0032,
+          "p95_delta_mm": -0.0314,
+          "max_delta_mm": -0.1967,
+          "mean_delta_mm": 0.0125,
+          "median_change_pct": -0.246,
+          "p95_change_pct": -1.239,
+          "max_change_pct": -6.554
+        },
+        "t_cam2base_translation_shift": {
+          "translation_mm": [
+            -0.11,
+            0.103472,
+            -0.134167
+          ],
+          "translation_norm_mm": 0.202008,
+          "rotation_deg": 0.0,
+          "rotation_observable": false,
+          "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+        },
+        "gate_passed_on_remaining": true
+      },
+      {
+        "excluded_id": 7,
+        "excluded_err_mm": 1.302,
+        "remaining_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          12,
+          19
+        ],
+        "refit_board_base_mm": [
+          207.8225,
+          8.38625,
+          -79.37125
+        ],
+        "remaining_error_stats": {
+          "n": 8,
+          "median_mm": 1.3833,
+          "p95_mm": 2.6029,
+          "max_mm": 3.0763,
+          "mean_mm": 1.4884
+        },
+        "all_sample_error_stats_vs_refit_point": {
+          "n": 9,
+          "median_mm": 1.4627,
+          "p95_mm": 2.5353,
+          "max_mm": 3.0763,
+          "mean_mm": 1.4855
+        },
+        "heldout_residual_mm": 1.4627,
+        "delta_vs_baseline": {
+          "median_delta_mm": 0.0831,
+          "p95_delta_mm": 0.0688,
+          "max_delta_mm": 0.0752,
+          "mean_delta_mm": 0.0047,
+          "median_change_pct": 6.391,
+          "p95_change_pct": 2.715,
+          "max_change_pct": 2.506
+        },
+        "t_cam2base_translation_shift": {
+          "translation_mm": [
+            0.1325,
+            0.088472,
+            0.032083
+          ],
+          "translation_norm_mm": 0.162521,
+          "rotation_deg": 0.0,
+          "rotation_observable": false,
+          "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+        },
+        "gate_passed_on_remaining": false
+      },
+      {
+        "excluded_id": 12,
+        "excluded_err_mm": 1.833,
+        "remaining_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          19
+        ],
+        "refit_board_base_mm": [
+          207.60875,
+          8.1925,
+          -79.59
+        ],
+        "remaining_error_stats": {
+          "n": 8,
+          "median_mm": 1.2984,
+          "p95_mm": 2.4627,
+          "max_mm": 2.8509,
+          "mean_mm": 1.4427
+        },
+        "all_sample_error_stats_vs_refit_point": {
+          "n": 9,
+          "median_mm": 1.4453,
+          "p95_mm": 2.5356,
+          "max_mm": 2.8509,
+          "mean_mm": 1.5116
+        },
+        "heldout_residual_mm": 2.0627,
+        "delta_vs_baseline": {
+          "median_delta_mm": -0.0018,
+          "p95_delta_mm": -0.0714,
+          "max_delta_mm": -0.1502,
+          "mean_delta_mm": -0.041,
+          "median_change_pct": -0.138,
+          "p95_change_pct": -2.818,
+          "max_change_pct": -5.005
+        },
+        "t_cam2base_translation_shift": {
+          "translation_mm": [
+            -0.08125,
+            -0.105278,
+            -0.186667
+          ],
+          "translation_norm_mm": 0.229193,
+          "rotation_deg": 0.0,
+          "rotation_observable": false,
+          "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+        },
+        "gate_passed_on_remaining": true
+      },
+      {
+        "excluded_id": 19,
+        "excluded_err_mm": 0.989,
+        "remaining_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12
+        ],
+        "refit_board_base_mm": [
+          207.66625,
+          8.40875,
+          -79.355
+        ],
+        "remaining_error_stats": {
+          "n": 8,
+          "median_mm": 1.5067,
+          "p95_mm": 2.5588,
+          "max_mm": 2.9922,
+          "mean_mm": 1.5485
+        },
+        "all_sample_error_stats_vs_refit_point": {
+          "n": 9,
+          "median_mm": 1.3554,
+          "p95_mm": 2.4969,
+          "max_mm": 2.9922,
+          "mean_mm": 1.4998
+        },
+        "heldout_residual_mm": 1.1101,
+        "delta_vs_baseline": {
+          "median_delta_mm": 0.2065,
+          "p95_delta_mm": 0.0247,
+          "max_delta_mm": -0.0089,
+          "mean_delta_mm": 0.0648,
+          "median_change_pct": 15.882,
+          "p95_change_pct": 0.975,
+          "max_change_pct": -0.297
+        },
+        "t_cam2base_translation_shift": {
+          "translation_mm": [
+            -0.02375,
+            0.110972,
+            0.048333
+          ],
+          "translation_norm_mm": 0.123349,
+          "rotation_deg": 0.0,
+          "rotation_observable": false,
+          "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+        },
+        "gate_passed_on_remaining": true
+      }
+    ],
+    "count": 9
+  },
+  "huber_reweighted_refit": {
+    "method": "Huber-reweighted IRLS M-estimator of the stationary board origin (base frame) with fixed residual-norm threshold delta_mm",
+    "delta_mm": 1.5,
+    "iterations": 17,
+    "converged": true,
+    "location_mm": [
+      207.794381,
+      8.193278,
+      -79.245537
+    ],
+    "weights": [
+      {
+        "id": 1,
+        "weight": 0.466775,
+        "residual_mm": 3.2135
+      },
+      {
+        "id": 2,
+        "weight": 1.0,
+        "residual_mm": 0.8861
+      },
+      {
+        "id": 3,
+        "weight": 0.792579,
+        "residual_mm": 1.8926
+      },
+      {
+        "id": 4,
+        "weight": 1.0,
+        "residual_mm": 1.1354
+      },
+      {
+        "id": 5,
+        "weight": 1.0,
+        "residual_mm": 0.4591
+      },
+      {
+        "id": 6,
+        "weight": 1.0,
+        "residual_mm": 1.401
+      },
+      {
+        "id": 7,
+        "weight": 1.0,
+        "residual_mm": 1.3753
+      },
+      {
+        "id": 12,
+        "weight": 0.869271,
+        "residual_mm": 1.7256
+      },
+      {
+        "id": 19,
+        "weight": 1.0,
+        "residual_mm": 0.9578
+      }
+    ],
+    "sample_1_weight": 0.466775,
+    "error_stats_vs_robust_location": {
+      "n": 9,
+      "median_mm": 1.3753,
+      "p95_mm": 2.6851,
+      "max_mm": 3.2135,
+      "mean_mm": 1.4496
+    },
+    "inlier_count": 6,
+    "inlier_ids": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      19
+    ],
+    "inlier_error_stats": {
+      "n": 6,
+      "median_mm": 1.0466,
+      "p95_mm": 1.3946,
+      "max_mm": 1.401,
+      "mean_mm": 1.0358
+    },
+    "delta_vs_baseline": {
+      "median_delta_mm": 0.0751,
+      "p95_delta_mm": 0.151,
+      "max_delta_mm": 0.2124,
+      "mean_delta_mm": -0.0341,
+      "median_change_pct": 5.776,
+      "p95_change_pct": 5.959,
+      "max_change_pct": 7.077
+    },
+    "t_cam2base_translation_shift": {
+      "translation_mm": [
+        0.104381,
+        -0.1045,
+        0.157797
+      ],
+      "translation_norm_mm": 0.216137,
+      "rotation_deg": 0.0,
+      "rotation_observable": false,
+      "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+    }
+  },
+  "sample_1_impact": {
+    "excluded_sample_id": 1,
+    "excluded_stored_err_mm": 2.999,
+    "baseline_error_stats": {
+      "n": 9,
+      "median_mm": 1.302,
+      "p95_mm": 2.5326,
+      "max_mm": 2.999,
+      "mean_mm": 1.4844
+    },
+    "after_removal_error_stats": {
+      "n": 8,
+      "median_mm": 1.1512,
+      "p95_mm": 1.8699,
+      "max_mm": 2.0133,
+      "mean_mm": 1.1979
+    },
+    "delta_vs_baseline": {
+      "median_delta_mm": -0.149,
+      "p95_delta_mm": -0.6642,
+      "max_delta_mm": -0.9878,
+      "mean_delta_mm": -0.2858,
+      "median_change_pct": -11.46,
+      "p95_change_pct": -26.21,
+      "max_change_pct": -32.915
+    },
+    "heldout_residual_mm": 3.3762,
+    "all_sample_error_stats_vs_refit_point": {
+      "n": 9,
+      "median_mm": 1.2529,
+      "p95_mm": 2.8311,
+      "max_mm": 3.3762,
+      "mean_mm": 1.4399
+    },
+    "gate_passed_on_remaining": true,
+    "t_cam2base_shift": {
+      "translation_mm": [
+        0.2125,
+        -0.117778,
+        0.285833
+      ],
+      "translation_norm_mm": 0.375138,
+      "rotation_deg": 0.0,
+      "rotation_observable": false,
+      "note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated."
+    },
+    "huber_weight_of_sample": 0.466775
+  },
+  "worst_outlier_candidate": {
+    "excluded_id": 1,
+    "excluded_err_mm": 2.999,
+    "remaining_error_stats": {
+      "n": 8,
+      "median_mm": 1.1512,
+      "p95_mm": 1.8699,
+      "max_mm": 2.0133,
+      "mean_mm": 1.1979
+    },
+    "max_delta_mm": -0.9878,
+    "max_change_pct": -32.915
+  },
+  "analysis_scope": {
+    "data_source": "archived stationary_board_gate.per_sample (base-frame board origin predictions) + T_cam2gripper_mm",
+    "translation_shift_units": "mm (base frame)",
+    "rotation_shift_units": "deg",
+    "rotation_observable": false,
+    "rotation_note": "Archived JSON stores only stationary-board origin predictions in the base frame; raw per-pose T_gripper2base/T_board2cam rotation pairs are not persisted, so a 3-DOF rotational refit of T_cam2base is not identifiable. Translation shift (mm) is exact; rotation shift is reported as 0.0 deg with rotation_observable=false rather than fabricated.",
+    "explanation": "LOO and Huber refit quantify how removing sample #1 moves the stationary board origin in base frame (the translation component of the derived camera-to-base prediction) and compresses the median/p95/max error. A rotational T_cam2base refit requires raw T_gripper2base/T_board2cam pairs that are not present in the archived calibration JSON."
+  },
+  "conclusion": {
+    "sample_1_is_largest_error": true,
+    "sample_1_removal_reduces_max_error": true,
+    "sample_1_removal_reduces_median_error": true,
+    "sample_1_removal_reduces_p95_error": true,
+    "sample_1_huber_weight": 0.466775,
+    "gate_passed_after_sample_1_removal": true,
+    "recommendation": "Sample #1 is the dominant stationary-board outlier (3.00 mm) and receives the lowest Huber weight; excluding it lowers median/p95/max stationarity error and shifts the base-frame T_cam2base translation by a sub-millimetre amount. The archived calibration remains read-only and unchanged; any physical re-solve should be done from the raw session samples, not by editing the archived JSON."
+  }
+}

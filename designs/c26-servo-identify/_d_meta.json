@@ -1,0 +1,18 @@
+{
+  "type": "design",
+  "designSystems": [],
+  "primaryDesignSystem": null,
+  "assets": {
+    "C26 单ID舵机辨识": {
+      "versions": [
+        {
+          "path": "index.html",
+          "createdAt": "2026-10-27T07:42:48.954Z",
+          "status": "needs-review"
+        }
+      ]
+    }
+  },
+  "createdAt": "2026-10-27T07:42:48.955Z",
+  "updatedAt": "2026-10-27T07:48:32.987Z"
+}

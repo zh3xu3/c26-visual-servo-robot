@@ -1,0 +1,17 @@
+{
+    "policy_lr": 0.00014399999999999998,
+    "critic_lr": 0.00014399999999999998,
+    "entropy_lr": 0.0008,
+    "batch_size": 1024,
+    "difficulty": 0.3,
+    "success_threshold": 0.55,
+    "window_size": 150,
+    "progress_reward": 5.0,
+    "vel_reward": 1.0,
+    "heading_reward": 0.3,
+    "collision_penalty": -5.0,
+    "arrival_bonus": 100.0,
+    "proximity_bonus": 3.0,
+    "smoothness_penalty": -0.05,
+    "time_penalty": -0.05
+}

@@ -1,0 +1,18 @@
+{
+  "type": "design",
+  "designSystems": [],
+  "primaryDesignSystem": null,
+  "assets": {
+    "C26 模拟任务工作台": {
+      "versions": [
+        {
+          "path": "task.html",
+          "createdAt": "2026-10-26T15:55:17.938Z",
+          "status": "needs-review"
+        }
+      ]
+    }
+  },
+  "createdAt": "2026-10-26T15:55:17.944Z",
+  "updatedAt": "2026-10-26T16:09:02.888Z"
+}

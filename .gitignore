@@ -1,0 +1,47 @@
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+*.egg-info/
+dist/
+build/
+
+# Logs, raw captures & temporary files
+*.log
+train_phase*.log
+train_log*.txt
+debug_*.txt
+test_frame*.jpg
+*_test.jpg
+frame_test.jpg
+cam_test_*.jpg
+curl_test.jpg
+web_frame.jpg
+*.mjpg
+
+# Large model weights, archives & backups (exceed GitHub 100 MB limit)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.zip
+*.tar.gz
+*.7z
+*.bundle
+*.mp4
+checkpoints_isaac/
+checkpoints_isaac_backup/
+models/LocateAnything-3B/
+yolo26n.pt
+
+# Local worktrees & generated analysis
+.worktrees/
+.validation/
+graphify-out/
+.env
+*.pem
+*.key

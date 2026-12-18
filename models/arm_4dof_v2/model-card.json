@@ -1,0 +1,419 @@
+{
+  "schema": "c26-s2-ff-target-4dof-v2",
+  "task_id": "C26-ARM-4DOF-GRASP-V2-20261212",
+  "name": "s2_ff_target_4dof_v2",
+  "created_at_utc": "2026-12-12T05:06:14Z",
+  "purpose": "Absolute 4-DOF joint-target policy for the C26 Eye-in-Hand grasp bridge: vertical-first 180 deg preferred tool pitch with open-jaw axial tip offset awareness.  wrist_roll / servo ID 4 is hardware-disabled and structurally frozen to exactly 0.0.",
+  "io_contract": {
+    "schema": "c26-s2-ff-target-4dof-v2",
+    "inputs": {
+      "proprio": {
+        "shape": [
+          1,
+          10
+        ],
+        "dtype": "float32",
+        "meaning": "measured joint angles (rad, index 4 = 0) then joint velocities (rad/s)"
+      },
+      "target": {
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "float32",
+        "meaning": "[x_m, y_m, z_m, is_grasp, is_hover, tip_axial_offset_m] (base frame, metres)"
+      }
+    },
+    "outputs": {
+      "target_joints": {
+        "shape": [
+          1,
+          5
+        ],
+        "dtype": "float32",
+        "meaning": "absolute joint targets (rad); index 4 = wrist_roll = exactly 0.0"
+      }
+    },
+    "joint_names": [
+      "base_yaw",
+      "shoulder_pitch",
+      "elbow_pitch",
+      "wrist_pitch",
+      "wrist_roll"
+    ],
+    "joint_limit_deg": 81.00445524503847,
+    "id4_pinned_zero": true,
+    "target_units": {
+      "xyz": "metre",
+      "stage_flags": "unitless 0/1",
+      "tip_axial_offset": "metre"
+    },
+    "stage_flags": {
+      "encoding": "[is_grasp, is_hover]",
+      "grasp": [
+        1,
+        0
+      ],
+      "hover": [
+        0,
+        1
+      ],
+      "approach": [
+        0,
+        0
+      ],
+      "thresholds_mm": [
+        -55.0,
+        -15.0
+      ]
+    },
+    "preferred_pitch_deg": 180.0,
+    "tip_axial_offset_mm_range": [
+      -25.0,
+      10.0
+    ],
+    "l3_eff_mm": [
+      130.0,
+      165.0
+    ],
+    "input_normalisation": {
+      "proprio_angles_rad_div": 1.4,
+      "proprio_velocities_rad_s_div": 2.0,
+      "xyz_centre_m": [
+        0.195,
+        0.0,
+        -0.0175
+      ],
+      "xyz_scale_m": [
+        0.045,
+        0.08,
+        0.0575
+      ],
+      "tip_offset_centre_m": -0.0075,
+      "tip_offset_scale_m": 0.0175
+    },
+    "engineered_features": {
+      "names": [
+        "r_norm",
+        "yaw_norm",
+        "d180_norm"
+      ],
+      "note": "computed inside the exported graph from the target tensor only",
+      "r_centre_mm": 195.0,
+      "r_scale_mm": 60.0,
+      "yaw_scale_rad": 0.5,
+      "d180_centre_mm": 193.0,
+      "d180_scale_mm": 20.0,
+      "d180_definition": "sqrt(r^2 + (z + 55 + tip_axial_offset)^2) mm, i.e. the phi=180 deg wrist distance normalised by L1+L2=193 mm"
+    },
+    "network_input_width": 19
+  },
+  "joint_limit_deg": 81.00445524503847,
+  "servo_mapping": {
+    "zero_pwm": 1500,
+    "us_per_deg": 7.407,
+    "signs": [
+      1,
+      -1,
+      1,
+      -1,
+      1
+    ],
+    "pwm_min": 900,
+    "pwm_max": 2100,
+    "disabled_channel": 4,
+    "pwm_formula": "pwm = round(1500 + sign * q_deg * 7.407)"
+  },
+  "target_workspace_mm": {
+    "x": [
+      150.0,
+      240.0
+    ],
+    "y": [
+      -80.0,
+      80.0
+    ],
+    "z": [
+      -75.0,
+      40.0
+    ]
+  },
+  "desk_z_mm": -79.4,
+  "cube_grasp_z_mm": -64.4,
+  "preferred_pitch_deg": 180.0,
+  "tip_axial_offset_mm_range": [
+    -25.0,
+    10.0
+  ],
+  "l3_eff_mm_range": [
+    130.0,
+    165.0
+  ],
+  "domain_randomisation": {
+    "servo_backlash_deg": 1.0,
+    "target_observation_noise_mm": 2.0,
+    "proprio_jitter_deg": 4.0
+  },
+  "expert": "accepted-API parity expert (env.solve_ik_expert, PWM-for-PWM equal to EyeInHandKinematics.solve_4axis_ik_pwms with preferred_pitch_deg=180.0 + tip_axial_offset_mm) + continuous canonical teacher (env.solve_ik_canonical, continuous-pitch branch decision with elbow/joint-limit safety margins) + exact nearest-solution projection (env.solve_ik_projection) for supervised refinement.",
+  "training": {
+    "deterministic": {
+      "n": 288,
+      "median_mm": 0.2342,
+      "p95_mm": 0.4248,
+      "max_mm": 0.7049,
+      "mean_mm": 0.2436,
+      "soft_limit_violations": 0,
+      "soft_limit_violation_rate": 0.0,
+      "joint_limit_violations": 0,
+      "id4_nonzero": 0,
+      "id4_nonzero_rate": 0.0,
+      "wrist_roll_max_abs_rad": 0.0,
+      "max_abs_active_deg": 80.97038996888377,
+      "pwm_min": 900,
+      "pwm_max": 2051
+    },
+    "randomised": {
+      "n": 288,
+      "median_mm": 1.8364,
+      "p95_mm": 2.8002,
+      "max_mm": 3.4126,
+      "mean_mm": 1.8281,
+      "soft_limit_violations": 0,
+      "soft_limit_violation_rate": 0.0,
+      "joint_limit_violations": 0,
+      "id4_nonzero": 0,
+      "id4_nonzero_rate": 0.0,
+      "wrist_roll_max_abs_rad": 0.0,
+      "max_abs_active_deg": 80.9701304216953,
+      "pwm_min": 900,
+      "pwm_max": 2053
+    },
+    "zeroed_proprio": {
+      "n": 288,
+      "median_mm": 0.2373,
+      "p95_mm": 0.4562,
+      "max_mm": 0.7231,
+      "mean_mm": 0.2537,
+      "soft_limit_violations": 0,
+      "soft_limit_violation_rate": 0.0,
+      "joint_limit_violations": 0,
+      "id4_nonzero": 0,
+      "id4_nonzero_rate": 0.0,
+      "wrist_roll_max_abs_rad": 0.0,
+      "max_abs_active_deg": 80.97087491231483,
+      "pwm_min": 900,
+      "pwm_max": 2051
+    },
+    "expert_floor_mm": {
+      "median": 0.2194,
+      "p95": 0.4078,
+      "max": 0.5858
+    },
+    "stage": "refine",
+    "iter": 290
+  },
+  "training_seed": 20261212,
+  "model_config": {
+    "hidden": [
+      512,
+      512,
+      256
+    ]
+  },
+  "parameters": 405252,
+  "provenance": {
+    "eye_in_hand_path": "D:\\c26_isaac\\.worktrees\\codex\\visual-servo-nav-20261122\\calibration\\eye_in_hand_c26_20261208.json",
+    "eye_in_hand_sha256": "cb9a2e195b54848bfb8fc9b754a91f70e00904ec2cd0d96c98fb1f99ebc4c815",
+    "intrinsics_path": "D:\\c26_isaac\\.worktrees\\codex\\visual-servo-nav-20261122\\calibration\\charuco_intrinsics_640x480.json",
+    "intrinsics_sha256": "619ebd9e2d24d6b560ce39d7810f55990be69a5f0739f08c3141a00906aabcbc",
+    "eye_in_hand_session_id": "eih_20261208T085843Z",
+    "T_cam2gripper_mm": [
+      [
+        -0.05551151482807178,
+        0.9941739000112539,
+        0.09239441681132995,
+        -19.369001994061634
+      ],
+      [
+        -0.9982631272897767,
+        -0.05709094396161769,
+        0.014537978236548092,
+        4.817787251591092
+      ],
+      [
+        0.019728162994249735,
+        -0.09142691427574504,
+        0.9956163512773822,
+        -70.93447940732666
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "desk_z_mm": -79.4,
+    "link_lengths_mm": [
+      100.0,
+      105.0,
+      88.0,
+      155.0
+    ],
+    "servo": {
+      "zero_pwm": 1500,
+      "us_per_deg": 7.407,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "min_pwm": 900,
+      "max_pwm": 2100,
+      "disabled_joint_index": 4,
+      "disabled_joint": "wrist_roll (ID 4)"
+    },
+    "joint_limit_deg": 81.00445524503847,
+    "target_box_mm": {
+      "x": [
+        150.0,
+        240.0
+      ],
+      "y": [
+        -80.0,
+        80.0
+      ],
+      "z": [
+        -75.0,
+        40.0
+      ]
+    },
+    "cube_grasp_z_mm": -64.4,
+    "backlash_deg": 1.0,
+    "target_obs_noise_mm": 2.0,
+    "preferred_pitch_deg": 180.0,
+    "tip_axial_offset_mm_range": [
+      -25.0,
+      10.0
+    ],
+    "l3_nominal_mm": 155.0
+  },
+  "onnx": {
+    "path": "D:\\c26_isaac\\.validation\\visual-servo-nav-dsh-20261122\\arm-4dof-grasp-v2-20261212\\s2_ff_target_4dof_v2.onnx",
+    "file": "s2_ff_target_4dof_v2.onnx",
+    "bytes": 1629430,
+    "sha256": "231a9535779ce7e2b230f341fd96e03f981e69ed03bc2731d56b40d97e8e603f",
+    "opset": 17,
+    "ir_version": 8,
+    "producer": "pytorch 2.11.0",
+    "inputs": [
+      {
+        "name": "proprio",
+        "shape": [
+          1,
+          10
+        ],
+        "dtype": "float"
+      },
+      {
+        "name": "target",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "float"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "target_joints",
+        "shape": [
+          1,
+          5
+        ],
+        "dtype": "float"
+      }
+    ],
+    "expected_inputs": [
+      {
+        "name": "proprio",
+        "shape": [
+          1,
+          10
+        ],
+        "dtype": "float"
+      },
+      {
+        "name": "target",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "float"
+      }
+    ],
+    "expected_outputs": [
+      {
+        "name": "target_joints",
+        "shape": [
+          1,
+          5
+        ],
+        "dtype": "float"
+      }
+    ]
+  },
+  "parity": {
+    "path": "D:\\c26_isaac\\.validation\\visual-servo-nav-dsh-20261122\\arm-4dof-grasp-v2-20261212\\parity.npz",
+    "sha256": "3b41366910f9e6bf13dccf5a43d5465af1bb6eae3a242b7f8b6b23cdc928375e",
+    "samples": 128,
+    "tolerance": 0.0001,
+    "max_abs_diff": 5.960464477539062e-07,
+    "torch_vs_onnx_passed": true,
+    "golden_id4_exactly_zero": true,
+    "golden_id4_nonzero_rows": 0,
+    "golden_active_within_pwm_limit": true,
+    "max_abs_active_deg": 80.940856231,
+    "joint_limit_deg": 81.00445524503847,
+    "pwm_min": 900,
+    "pwm_max": 2052,
+    "stage_flags_consistent": true,
+    "seed": 20261212,
+    "fixed_rows": 43,
+    "randomised_rows": 85,
+    "noise_rows": 64,
+    "official_tip_offsets_mm": [
+      0.0,
+      -10.0,
+      -20.0
+    ],
+    "stage_height_rows_mm": [
+      -64.4,
+      -29.4,
+      20.0
+    ],
+    "stage_grasp_rows": 23,
+    "stage_hover_rows": 45,
+    "stage_approach_rows": 60,
+    "tip_offset_mm_min": -24.935930252075195,
+    "tip_offset_mm_max": 9.974207878112793,
+    "input_envelope_ok": true
+  },
+  "gate": {
+    "median_mm_max": 0.5,
+    "p95_mm_max": 1.0,
+    "max_mm_max": 2.0,
+    "soft_limit_violations_max": 0,
+    "id4_nonzero_max": 0
+  },
+  "hardware_qualified": false,
+  "limitations": [
+    "Hardware qualification is NOT claimed by this artifact; only offline ONNX parity, kinematic and safety limits were verified.",
+    "No camera image input: the policy consumes the already-localised base-frame target from the Eye-in-Hand bridge (search640/grasp320 localisation unchanged).",
+    "A static execution offset of about +-1 deg (servo backlash / arm compliance) is a field-calibration item and is NOT compensated by this model.",
+    "The 5 deg quantised accepted-API expert is replaced by a continuous-pitch teacher so that sub-millimetre regression is learnable; the exported labels are therefore canonical, not PWM-for-PWM identical to the API grid.",
+    "Targets outside the verified workspace box are out of scope and are rejected by verify.py before inference."
+  ]
+}

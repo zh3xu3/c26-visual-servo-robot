@@ -1,0 +1,47 @@
+{
+  "build_id": "c26-20261217-build6",
+  "base_source": "/mnt/d/c26_isaac/.validation/visual-servo-nav-dsh-20261122/stm32-firmware-build/source",
+  "assembled_tree": "/tmp/c26_build6_tree",
+  "overrides_applied": [
+    "User/Components/y_global/y_global.c",
+    "User/Components/y_global/y_global.h",
+    "User/Components/y_motor/y_motor.c",
+    "User/Components/y_motor/y_motor.h",
+    "User/Components/y_timer/y_timer.c",
+    "User/Components/y_usart/y_usart.c",
+    "User/Components/y_usart/y_usart.h",
+    "User/app_motor.c",
+    "User/app_motor.h",
+    "User/app_uart.c",
+    "User/main.c",
+    "User/main.h"
+  ],
+  "all_commands_exit_zero": true,
+  "artifacts": [
+    {
+      "file": "firmware-fixed.bin",
+      "bytes": 40756,
+      "sha256": "5b0d9f9730ce970eb819a0c42e77319bb16d2c6a1f479ba9719e18185f31ec6a"
+    },
+    {
+      "file": "firmware-fixed.hex",
+      "bytes": 114687,
+      "sha256": "95384e2a5dc916ed1f848862c7679dbb0e05fcca21b2fe2c1af8531cc88f82d3"
+    },
+    {
+      "file": "firmware-fixed.elf",
+      "bytes": 338656,
+      "sha256": "bb13ff75791ccb3e65fc755349586e5a03f2ddbd558789dd418abf5214976bee"
+    },
+    {
+      "file": "firmware-fixed.map",
+      "bytes": 289957,
+      "sha256": "43f5ef59dfa96561bc36270153ca505f8b2fc427086da11c9f340c13eed0a1db"
+    },
+    {
+      "file": "build-report.json",
+      "bytes": 91882,
+      "sha256": "7384e53b43f9976987770b61ebd6d9baf88f064b1f2c9fb20fec4f7c61152c91"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "s2_ff_target_4dof.onnx": "5b1d349cd3ac6da7b219059bb086c0d7dbed4a412bec1be3158d2d9f1e252d3d",
+  "parity.npz": "1acb40212168dd0c2d9ae7377c7ee475f1000b7f8ff7bf8d9d0a65d91777adb4",
+  "verify.py": "e2bef68b40f1f664eae28d9291bfa8190090aee681230725be52d69ed7dd99b9",
+  "model-card.json": "34c933678a088b1ceedbb9874fb26e74659727b0d5e318e99c450148a6093f06",
+  "eval_100_targets.py": "ab421741172abcee295afed031a3a898c9b63d4bce10e667278422d9bd09d78a"
+}
